@@ -1,0 +1,1453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1ES Interview Playbook</title>
+<meta name="claude:search" content="An interview study guide for a software engineering role on a security remediation and Dependabot team. Readers review a one-minute pitch, plain-language explainers of dependency and agent security concepts, a searchable glossary, STAR stories, tough questions, flashcards and quizzes. Styled like a study binder with a sticky contents rail and a backlog simulator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Study binder layout. Blue = accent, orange = your settings, red = risk / gaps. */
+  :root {
+    --paper: #f4f6f8;
+    --card: #ffffff;
+    --ink: #131c27;
+    --muted: #586474;
+    --line: #dce1e8;
+    --orig: #2a6fc9;
+    --rev: #c9561c;
+    --loss: #b8322a;
+    --good: #2f7d4f;
+    --tint: #e9eef5;
+    --display: "Spectral", Georgia, "Times New Roman", serif;
+    --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e141b; --card: #151e28; --ink: #e5eaf0; --muted: #9ba7b6; --line: #273443;
+      --orig: #6aa6f2; --rev: #f0925e; --loss: #f07a70; --good: #6cc492; --tint: #1b2633;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0e141b; --card: #151e28; --ink: #e5eaf0; --muted: #9ba7b6; --line: #273443;
+    --orig: #6aa6f2; --rev: #f0925e; --loss: #f07a70; --good: #6cc492; --tint: #1b2633;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  [hidden] { display: none !important; }
+  body { background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--body); }
+  .wrap {
+    max-width: 1180px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 72px;
+  }
+  a { color: var(--orig); }
+  :focus-visible { outline: 2px solid var(--orig); outline-offset: 2px; border-radius: 3px; }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); font-weight: 700; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 600; }
+  h3 { font-size: 1.2rem; font-weight: 600; }
+  p { margin: 0; }
+  .eyebrow { font: 600 0.72rem/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .mono { font-family: var(--mono); font-size: 0.88em; }
+  .num { font-variant-numeric: tabular-nums; }
+  .o { color: var(--orig); font-weight: 600; }
+  .r { color: var(--rev); font-weight: 600; }
+  .x { color: var(--loss); font-weight: 600; }
+
+  /* ticker tape: real extreme days from the data */
+  .tape {
+    border-bottom: 1px solid var(--line); background: var(--card);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 8px; overflow-x: auto; white-space: nowrap;
+    font: 500 0.78rem/1.4 var(--mono); color: var(--muted);
+  }
+  .tape span { margin-right: 22px; }
+  .tape b { font-weight: 500; }
+  .tape .dn { color: var(--loss); }
+  .tape .up { color: var(--good); }
+
+  header.hero { padding-block: 44px 28px; display: grid; gap: 14px; max-width: 760px; }
+  header.hero .lede { font-size: 1.12rem; color: var(--muted); max-width: 64ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.86rem; color: var(--muted); }
+
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }
+  nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); font-size: 0.88rem; }
+  nav.toc ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+  nav.toc li { counter-increment: toc; }
+  nav.toc a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+  nav.toc a::before { content: counter(toc) "  "; font-family: var(--mono); color: var(--muted); font-size: 0.8em; }
+  nav.toc a:hover { background: var(--tint); }
+  main { min-width: 0; display: grid; gap: 64px; }
+  section { display: grid; gap: 18px; scroll-margin-top: 20px; min-width: 0; }
+  .sec-head { display: grid; gap: 8px; border-top: 2px solid var(--ink); padding-top: 14px; }
+  .sec-head p { color: var(--muted); max-width: 68ch; }
+  .prose { max-width: 70ch; display: grid; gap: 12px; }
+
+  /* pitch script */
+  .pitch { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; display: grid; gap: 12px; }
+  .pitch ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; }
+  .pitch li::marker { font-family: var(--mono); color: var(--muted); }
+  .say { font-family: var(--display); font-size: 1.12rem; line-height: 1.5; }
+
+  /* four ideas */
+  .ideas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .idea { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+  .idea .tag { font: 500 0.75rem/1 var(--mono); color: var(--muted); }
+  .idea .ev { font-size: 0.9rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+
+  /* simulator */
+  .sim { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 18px; }
+  .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .ctl { display: grid; gap: 6px; }
+  .ctl label { font-weight: 600; font-size: 0.92rem; display: flex; justify-content: space-between; gap: 8px; }
+  .ctl output { font-family: var(--mono); font-weight: 500; }
+  .ctl small { color: var(--muted); font-size: 0.8rem; }
+  input[type=range] { width: 100%; accent-color: var(--ink); }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  button.chip, .chip {
+    font: 500 0.82rem/1 var(--body); padding: 8px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  }
+  button.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .bars { display: grid; gap: 14px; }
+  .bar-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 92px; gap: 10px; align-items: center; font-size: 0.9rem; }
+  .track { height: 16px; background: var(--tint); border-radius: 4px; position: relative; overflow: hidden; }
+  .fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; transition: width 0.25s ease; }
+  .fill.o { background: var(--orig); }
+  .fill.r { background: var(--rev); }
+  .bar-val { font-family: var(--mono); text-align: right; }
+  .readout { font-size: 0.95rem; background: var(--tint); border-radius: 8px; padding: 12px 14px; }
+
+  /* glossary */
+  .gtools { display: grid; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--paper); padding-block: 10px; z-index: 2; }
+  .search { width: 100%; font: 400 1rem var(--body); padding: 11px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .count { font-size: 0.82rem; color: var(--muted); }
+  .glist { display: grid; gap: 28px; }
+  .group { display: grid; gap: 10px; }
+  .group > h3 { font-size: 1.05rem; color: var(--muted); font-family: var(--body); font-weight: 600; letter-spacing: 0.02em; }
+  .term { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; min-width: 0; }
+  .term h4 { margin: 0; font: 600 1.08rem/1.3 var(--display); }
+  .term h4 .aka { font: 400 0.8rem var(--body); color: var(--muted); margin-left: 6px; }
+  .term .plain { font-size: 1rem; }
+  .facets { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 6px 14px; font-size: 0.92rem; margin: 0; }
+  .facets dt { font: 600 0.7rem/1.9 var(--body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+  .facets dd { margin: 0; min-width: 0; overflow-x: auto; }
+  .facets dd.ask { font-style: italic; }
+  .nohits { color: var(--muted); }
+
+  /* tables */
+  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font: 600 0.72rem/1.3 var(--body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--tint); }
+  tbody tr:last-child td { border-bottom: 0; }
+  tr.is-o td:first-child { box-shadow: inset 3px 0 0 var(--orig); }
+  tr.is-r td:first-child { box-shadow: inset 3px 0 0 var(--rev); }
+  td.fail { color: var(--loss); }
+  td.pass { color: var(--good); }
+  .read { font-size: 0.93rem; color: var(--muted); max-width: 72ch; }
+  .note { border-left: 3px solid var(--line); padding: 4px 0 4px 14px; color: var(--muted); font-size: 0.93rem; max-width: 72ch; }
+
+  /* Q&A */
+  .qa { display: grid; gap: 8px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--mono); color: var(--muted); }
+  details[open] summary::after { content: "−"; }
+  summary .lvl { font: 500 0.72rem/1.9 var(--mono); color: var(--muted); grid-column: 1; }
+  .ans { padding: 0 18px 16px; display: grid; gap: 10px; max-width: 74ch; }
+  .ans ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+  .qa-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* say / avoid */
+  .pairs { display: grid; gap: 8px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); font-size: 0.93rem; }
+  .pair > div { padding: 12px 14px; }
+  .pair .no { border-right: 1px solid var(--line); color: var(--muted); }
+  .pair .no::before { content: "Avoid  "; font: 600 0.68rem var(--body); letter-spacing: 0.08em; color: var(--loss); }
+  .pair .yes::before { content: "Say  "; font: 600 0.68rem var(--body); letter-spacing: 0.08em; color: var(--good); }
+
+  /* formulas */
+  .formulas { display: grid; gap: 10px; }
+  .f { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .f .fname { font-weight: 600; font-size: 0.92rem; }
+  .f .fname small { display: block; font-weight: 400; color: var(--muted); }
+  .f .fmath { overflow-x: auto; min-width: 0; }
+
+  /* references */
+  .refs { display: grid; gap: 8px; }
+  .ref { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+  .ref b { font-weight: 600; }
+
+  /* flashcards */
+  .card-q { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px; display: grid; gap: 14px; min-height: 220px; align-content: start; }
+  .card-q .front { font: 600 1.6rem/1.2 var(--display); }
+  .card-q .back { display: grid; gap: 8px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  button.btn { font: 600 0.9rem var(--body); padding: 10px 16px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+  button.btn.ghost { background: transparent; color: var(--ink); }
+  .score { font-size: 0.85rem; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    nav.toc { position: static; }
+    nav.toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .ideas, .controls { grid-template-columns: minmax(0, 1fr); }
+    .facets { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .facets dd { margin-bottom: 6px; }
+    .bar-row { grid-template-columns: minmax(0, 1fr) 84px; }
+    .bar-row .track { grid-column: 1 / -1; grid-row: 2; }
+    .f, .ref { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .pair { grid-template-columns: minmax(0, 1fr); }
+    .pair .no { border-right: 0; border-bottom: 1px solid var(--line); }
+    nav.toc ol { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+
+  /* plain-language equations */
+  .decoder-big { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; }
+  .dgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; font-size: 0.92rem; }
+  .dgrid > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px 10px; align-items: baseline; }
+  .dgrid b { font: 600 1.15rem var(--display); grid-row: span 2; }
+  .dgrid i { font-size: 0.75rem; color: var(--muted); display: none; }
+  .dgrid span { color: var(--ink); }
+  .plain-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 14px; min-width: 0; }
+  .pc-head { display: flex; gap: 12px; align-items: center; }
+  .step { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font: 600 0.9rem var(--mono); }
+  .eqline { font: 500 1.08rem/1.5 var(--mono); background: var(--tint); border-radius: 8px; padding: 12px 14px; overflow-x: auto; white-space: nowrap; }
+  .picture { font-size: 1rem; }
+  .example { font-size: 0.95rem; border-left: 3px solid var(--rev); padding-left: 12px; }
+  .takeaway { font: 600 1.02rem/1.45 var(--display); }
+  .takeaway::before { content: "Aha: "; color: var(--good); }
+  .recipe { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 14px; font-size: 0.93rem; }
+  .recipe > div { font: 600 0.92rem var(--mono); }
+  .c-floor { color: #7a6a1f; } .c-react { color: var(--loss); } .c-mem { color: var(--orig); } .c-gamma { color: var(--rev); }
+  .viz { margin: 0; display: grid; gap: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+  .viz figcaption { font-size: 0.85rem; color: var(--muted); }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .viz text { font-family: var(--body); fill: var(--ink); }
+  .viz .tk, .viz .tick text { font-size: 12px; fill: var(--muted); }
+  .viz .tick text { text-anchor: middle; }
+  .viz .lbl { font-size: 13px; }
+  .viz .lbl.loss, .viz .loss { fill: var(--loss); }
+  .viz .lbl.o { fill: var(--orig); } .viz .lbl.r { fill: var(--rev); }
+  .viz .ax, .viz .tick line { stroke: var(--muted); stroke-width: 1.2; }
+  .viz .grid { stroke: var(--line); stroke-width: 1; }
+  .viz .dot-ink { fill: var(--ink); } .viz .dot-loss { fill: var(--loss); }
+  .viz .arrow-loss { stroke: var(--loss); stroke-width: 2; fill: none; }
+  .viz .ah { fill: var(--loss); }
+  .viz .bar-mut { fill: var(--muted); opacity: 0.55; } .viz .bar-loss { fill: var(--loss); } .viz .bar-ink { fill: var(--ink); }
+  .viz .line-o { stroke: var(--orig); stroke-width: 2.5; fill: none; } .viz .line-r { stroke: var(--rev); stroke-width: 2.5; fill: none; }
+  .viz .area-r { fill: var(--rev); opacity: 0.25; stroke: var(--rev); stroke-width: 2; }
+  .viz .area-loss { fill: var(--loss); opacity: 0.45; }
+  .viz .mark { stroke: var(--ink); stroke-dasharray: 4 4; } .viz .mark-loss { stroke: var(--loss); stroke-width: 2; stroke-dasharray: 5 4; }
+  .viz .contour ellipse { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .viz .tri { fill: var(--orig); fill-opacity: 0.08; stroke: var(--orig); stroke-width: 1.5; }
+  .viz .t1 { stroke-opacity: 0.3; } .viz .t2 { stroke-opacity: 0.4; } .viz .t3 { stroke-opacity: 0.5; } .viz .t4 { stroke-opacity: 0.6; } .viz .t5 { stroke-opacity: 0.75; } .viz .t6 { stroke-opacity: 0.9; }
+  .viz .cell { fill: var(--tint); stroke: var(--line); } .viz .cell-hit { fill: var(--loss); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+  .sw.floor, .seg.floor { background: #b39b2c; } .sw.react, .seg.react { background: var(--loss); } .sw.mem, .seg.mem { background: var(--orig); }
+  .sw.o { background: var(--orig); } .sw.r { background: var(--rev); } .sw.mut { background: var(--muted); opacity: 0.55; } .sw.ink { background: var(--ink); }
+  .stack-rows { display: grid; gap: 10px; }
+  .srow { display: grid; grid-template-columns: 90px minmax(0, 1fr) 120px; gap: 10px; align-items: center; font-size: 0.88rem; }
+  .strack { display: flex; height: 18px; background: var(--tint); border-radius: 4px; overflow: hidden; }
+  .seg { display: block; height: 100%; }
+  .sval { font-family: var(--mono); font-size: 0.82rem; text-align: right; }
+  .switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sw-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; font-size: 0.92rem; }
+  .sw-card .big { font: 600 1.25rem var(--display); }
+  .toggle { display: inline-flex; align-items: center; gap: 10px; font: 500 0.85rem var(--mono); }
+  .toggle i { width: 40px; height: 22px; border-radius: 11px; background: var(--line); position: relative; }
+  .toggle i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .toggle.on i { background: var(--rev); } .toggle.on i::after { left: 21px; }
+  .hbars { display: grid; gap: 8px; }
+  .hrow { display: grid; grid-template-columns: 190px minmax(0, 1fr) 54px; gap: 10px; align-items: center; font-size: 0.86rem; }
+  .htrack { position: relative; height: 16px; background: var(--tint); border-radius: 4px; }
+  .hfill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+  .hfill.loss { background: var(--loss); } .hfill.good { background: var(--good); } .hfill.o { background: var(--orig); } .hfill.r { background: var(--rev); } .hfill.mut { background: var(--muted); opacity: 0.6; } .hfill.tr { background: var(--muted); opacity: 0.45; } .hfill.te { background: var(--loss); opacity: 0.85; }
+  .href { position: absolute; top: -4px; bottom: -4px; border-left: 2px dashed var(--ink); z-index: 1; }
+  .hval { font-family: var(--mono); text-align: right; }
+  .hnote { font-size: 0.8rem; color: var(--muted); }
+
+  /* mini quizzes */
+  .quiz { border: 1px dashed var(--ink); border-radius: 10px; padding: 14px 16px; display: grid; gap: 14px; background: var(--card); }
+  .quiz-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+  .quiz-head .eyebrow { color: var(--ink); }
+  .quiz-score { font: 500 0.85rem var(--mono); color: var(--muted); }
+  .qz { display: grid; gap: 8px; }
+  .qz-q { font-weight: 600; }
+  .qz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .qz-opt { font: 400 0.9rem/1.35 var(--body); text-align: left; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+  .qz-opt:hover:not(:disabled) { border-color: var(--ink); }
+  .qz-opt:disabled { cursor: default; opacity: 0.6; }
+  .qz-opt.ok { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--card)); opacity: 1; }
+  .qz-opt.bad { border-color: var(--loss); background: color-mix(in srgb, var(--loss) 14%, var(--card)); opacity: 1; }
+  .qz-why { font-size: 0.9rem; background: var(--tint); border-radius: 8px; padding: 8px 12px; }
+  .qz-why .g { color: var(--good); } .qz-why .x { color: var(--loss); }
+  .qz-reset { justify-self: start; }
+  .tally { font: 500 0.82rem var(--mono); color: var(--muted); margin-top: 12px; display: block; }
+  #exam { border-style: solid; }
+  @media (max-width: 640px) {
+    .dgrid, .switches, .qz-opts { grid-template-columns: minmax(0, 1fr); }
+    .recipe { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .recipe > p { margin-bottom: 8px; }
+    .srow { grid-template-columns: minmax(0, 1fr) 110px; }
+    .srow .strack { grid-column: 1 / -1; grid-row: 2; }
+    .hrow { grid-template-columns: minmax(0, 1fr) 50px; }
+    .hrow .htrack { grid-column: 1 / -1; grid-row: 2; }
+    .plain-card { padding: 16px; }
+  }
+
+  .symtab table { font-size: 0.88rem; }
+  .symtab td, .symtab th { white-space: normal; vertical-align: top; text-align: left; }
+  .symtab td.sym { font: 600 1.1rem var(--display); white-space: nowrap; }
+  .symtab td:nth-child(2) { color: var(--muted); font-style: italic; white-space: nowrap; }
+  .symtab td:nth-child(3) { font-weight: 600; }
+  .trio { display: grid; gap: 14px; }
+  .family { display: grid; gap: 6px; justify-items: start; }
+  .fam { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--paper); display: grid; gap: 2px; min-width: 260px; }
+  .fam b { font: 600 1rem var(--display); }
+  .fam span { font-size: 0.85rem; } .fam small { color: var(--muted); }
+  .fam.r-fam { border-color: var(--rev); box-shadow: inset 3px 0 0 var(--rev); }
+  .family .arrow { font: 500 0.8rem var(--mono); color: var(--muted); padding-left: 18px; }
+  .family .arrow::before { content: "↓  "; }
+  @media (max-width: 640px) { .fam { min-width: 0; width: 100%; } }
+  .map { margin: 4px 0; font-size: 0.88rem; }
+  .map td, .map th { white-space: normal; text-align: left; vertical-align: top; }
+
+  /* collapsible cards and quizzes */
+  [data-fold] > .pc-head, [data-fold] > .quiz-head { cursor: pointer; user-select: none; }
+  [data-fold] > .pc-head::after, [data-fold] > .quiz-head::after { content: "+"; margin-left: auto; font: 500 1.1rem var(--mono); color: var(--muted); padding-left: 10px; }
+  .open > .pc-head::after, .open > .quiz-head::after { content: "−"; }
+  .plain-card[data-fold] > .pc-head:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+  .plain-card.closed > :not(.pc-head) { display: none; }
+  .plain-card.closed { padding-block: 14px; }
+  .quiz.closed > :not(.quiz-head) { display: none; }
+  .quiz-head .quiz-score:empty { display: none; }
+  .fold-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  #toTop { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 5;
+    font: 600 0.85rem var(--body); padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    box-shadow: 0 4px 14px rgba(0,0,0,.15); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  #toTop.show { opacity: 1; pointer-events: auto; }
+  .decoder-big.closed > :not(.pc-head) { display: none; }
+  .term.closed .facets { display: none; }
+  [data-fold] > h4 { cursor: pointer; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  [data-fold] > h4::after { content: "+ details"; margin-left: auto; font: 500 0.75rem var(--mono); color: var(--muted); }
+  .term.open > h4::after { content: "− hide"; }
+  .fold-end { display: flex; margin: 14px 0 0 auto; align-items: center; gap: 6px; font: 600 0.8rem var(--body); color: var(--muted);
+    background: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .fold-end:hover { color: var(--ink); border-color: var(--muted); }
+  .fold-end b { font: 500 1rem var(--mono); line-height: 1; }
+  .quiz > .fold-end { display: inline-flex; margin: 10px 0 0 8px; float: right; }
+  .fill.x { background: var(--loss); }
+  .viz .line-mut { stroke: var(--muted); stroke-width: 2.5; fill: none; stroke-dasharray: 6 4; }
+  .hlab { min-width: 0; }
+  .tape b.dn { color: var(--loss); } .tape b.up { color: var(--good); }
+  .symtab td.sym { font-size: 1rem; }
+</style>
+</head>
+<body>
+<div class="tape" aria-label="Your numbers to know cold">
+  <span>YOUR NUMBERS, KNOW THEM COLD:</span>
+  <span>eBay change correlation: <b class="dn">hours</b> → <b class="up">&lt; 10 min</b></span>
+  <span>code duplication: <b class="dn">~20%</b> → <b class="up">~5%</b></span>
+  <span>Okta access accuracy: <b class="up">98%+</b> · 15 apps · 500 users</span>
+  <span>ingestion time: <b class="up">−50%</b></span>
+  <span>response time: <b class="up">−80%</b></span>
+  <span>veterans placed at AWS: <b class="up">40 of 43</b></span>
+  <span>CISSE 2025: threat model of Google ADK agents</span>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Microsoft · CoreAI · 1ES Remediation and Dependabot · SWE 2 (IC3)</span>
+    <h1>1ES Interview Playbook</h1>
+    <p class="lede">Everything you need to walk into the Microsoft loop for Software Engineer 2, Engineering Systems: the team's world explained plainly, the terms you'll hear, your own stories with their numbers, the hard questions (including the gaps) and how to answer them. Story first, jargon last.</p>
+    <div class="meta">
+      <span>Candidate: Clark Jason Ngo</span>
+      <span>Hiring manager: Edgar Ruiz Silva</span>
+      <span>Referral: Lance Cho</span>
+      <span>Built from: <span class="mono">audit.md</span>, <span class="mono">interview-prep.md</span>, <span class="mono">resume.md</span>, <span class="mono">story-bank.md</span></span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <span class="eyebrow">Contents</span>
+      <ol>
+        <li><a href="#pitch">You in one minute</a></li>
+        <li><a href="#ideas">Four ideas to own</a></li>
+        <li><a href="#feel">Feel the problem</a></li>
+        <li><a href="#plain">The team's world, dumbed down</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#stories">Your stories, with numbers</a></li>
+        <li><a href="#questions">Tough questions</a></li>
+        <li><a href="#words">Say this, not that</a></li>
+        <li><a href="#cheat">Cheat sheet</a></li>
+        <li><a href="#sources">Know the team &amp; sources</a></li>
+        <li><a href="#drill">Flashcard drill</a></li>
+        <li><a href="#exam-sec">Final exam</a></li>
+      </ol>
+      <span class="tally" id="quizTally"></span>
+    </nav>
+
+    <main>
+      <!-- 1 -->
+      <section id="pitch">
+        <div class="sec-head">
+          <span class="eyebrow">Section 1</span>
+          <h2>You in one minute</h2>
+          <p>Your answer to "Tell me about yourself." Say these five sentences out loud until you can do it without notes, in about 60 seconds.</p>
+        </div>
+        <div class="pitch">
+          <ol>
+            <li class="say">I'm a software engineer who builds tooling that other engineering teams depend on, mostly in Java and Python.</li>
+            <li class="say">At eBay I owned part of Control Center: I pulled deployment and experiment change data from ServiceNow into it, so when revenue dipped, engineers could find the likely change in under 10 minutes instead of hours.</li>
+            <li class="say">I was on the on-call rotation for the advertising systems, and I used that change data to get other teams to follow guidelines for risky changes.</li>
+            <li class="say">Since 2024 I've been building AI agents at City University of Seattle: a multi-agent framework on Google ADK with MCP, and I threat-modeled those agents against the OWASP Agentic Security Initiative and presented it at CISSE 2025.</li>
+            <li class="say">This team sits exactly where those meet: engineering systems, security, and agents that open pull requests teams can trust. That's why I'm here.</li>
+          </ol>
+        </div>
+        <p class="note"><b>Why this team, in one line:</b> "Agents are making vulnerabilities easier to exploit, so fixes have to scale like the attacks do. I've built the systems side and studied the agent-security side, and I want to work on both at once."</p>
+        <div class="quiz" data-quiz="pitch"></div>
+      </section>
+
+      <!-- 2 -->
+      <section id="ideas">
+        <div class="sec-head">
+          <span class="eyebrow">Section 2</span>
+          <h2>Four ideas to own</h2>
+          <p>The beliefs behind this team, straight from the job post. Each one is a plain observation, then the technical name, then where you have evidence.</p>
+        </div>
+        <div class="ideas">
+          <div class="idea">
+            <span class="tag">Finding volume / security debt</span>
+            <h3>The pile grows faster than people can dig</h3>
+            <p>Scanners and agents find vulnerabilities faster than engineers can fix them by hand. If fixing stays manual, the backlog only grows.</p>
+            <p class="ev">The job post: "agents that make exploiting vulnerabilities easier than ever" mean teams "must address an increasing number of findings." Your evidence: at eBay you turned a manual, hours-long correlation task into an automated one.</p>
+          </div>
+          <div class="idea">
+            <span class="tag">Remediation PR quality / merge rate</span>
+            <h3>A fix only counts when it merges</h3>
+            <p>Opening a pull request is easy. Getting a busy team to trust it and click merge is the hard part. A bot that floods teams with broken PRs gets muted.</p>
+            <p class="ev">The job post says "high-quality pull requests" and "keeping engineering teams productive." Your evidence: shared libraries at eBay cut duplication from about 20% to about 5%, which made changes safer to land.</p>
+          </div>
+          <div class="idea">
+            <span class="tag">Agents with guardrails + evaluation</span>
+            <h3>An agent with write access is a new attack surface</h3>
+            <p>An agent that edits code can be tricked, can overreach, or can write a wrong fix that looks right. You need limits on what it can touch, and a way to measure if its fixes are good.</p>
+            <p class="ev">Preferred qualifications: "building agents and evaluating their effectiveness" and "threat modeling, isolation, integrity checking." Your evidence: ADK multi-agent framework; CISSE 2025 threat model. Your gap: no formal agent evals yet.</p>
+          </div>
+          <div class="idea">
+            <span class="tag">Policy at scale / KPIs</span>
+            <h3>Security is a team sport across thousands of repos</h3>
+            <p>A central team can't fix everything itself. It sets policies, measures them with KPIs, and gets hundreds of teams to act.</p>
+            <p class="ev">The job post: "build remediations and new policies ... with teams across the company that define KPIs." Your evidence: at eBay you used change data to get other teams to follow site-impacting change guidelines.</p>
+          </div>
+        </div>
+        <div class="quiz" data-quiz="ideas"></div>
+      </section>
+
+      <!-- 3 -->
+      <section id="feel">
+        <div class="sec-head">
+          <span class="eyebrow">Section 3</span>
+          <h2>Feel the problem</h2>
+          <p>A toy model of a security backlog over 26 weeks. The numbers are made up for illustration; they are not Microsoft data. Compare "Spray PRs" with "Fewer, better PRs" to see why this team cares about quality over volume.</p>
+        </div>
+        <div class="sim">
+          <div class="presets" role="group" aria-label="Scenarios">
+            <button class="chip" type="button" data-p="0,0.2,50">No automation</button>
+            <button class="chip" type="button" data-p="0.8,0.2,50">Spray PRs (80% coverage, 20% merged)</button>
+            <button class="chip" type="button" data-p="0.4,0.6,50">Fewer, better PRs (40% coverage, 60% merged)</button>
+            <button class="chip" type="button" data-p="0.7,0.7,50">Both (70% / 70%)</button>
+          </div>
+          <div class="controls">
+            <div class="ctl">
+              <label for="cov">Coverage <output id="covOut"></output></label>
+              <input id="cov" type="range" min="0" max="1" step="0.05" value="0.8">
+              <small>Share of open findings the bot can open a fix PR for each week.</small>
+            </div>
+            <div class="ctl">
+              <label for="mrg">Merge rate <output id="mrgOut"></output></label>
+              <input id="mrg" type="range" min="0" max="1" step="0.05" value="0.2">
+              <small>Share of those PRs teams actually merge. Unmerged PRs are closed and the finding stays open.</small>
+            </div>
+            <div class="ctl">
+              <label for="nw">New findings per week <output id="nwOut"></output></label>
+              <input id="nw" type="range" min="100" max="800" step="25" value="300">
+              <small>Rises as attackers and scanners get better.</small>
+            </div>
+            <div class="ctl">
+              <label for="man">Manual fixes per week <output id="manOut"></output></label>
+              <input id="man" type="range" min="0" max="300" step="10" value="50">
+              <small>What engineers fix by hand, on top of the bot.</small>
+            </div>
+          </div>
+          <figure class="viz">
+            <svg id="backlog" viewBox="0 0 640 240" role="img" aria-label="Line chart of open findings over 26 weeks with and without the bot"></svg>
+            <div class="legend"><span><i class="sw r"></i>with the bot (your settings)</span><span><i class="sw mut"></i>no automation</span></div>
+          </figure>
+          <div class="bars" aria-live="polite">
+            <div class="bar-row"><span class="r">Open findings, week 26</span><div class="track"><div class="fill r" id="b1"></div></div><span class="bar-val" id="v1"></span></div>
+            <div class="bar-row"><span class="o">Fixes merged (26 wks)</span><div class="track"><div class="fill o" id="b2"></div></div><span class="bar-val" id="v2"></span></div>
+            <div class="bar-row"><span class="x">PRs ignored (26 wks)</span><div class="track"><div class="fill x" id="b3"></div></div><span class="bar-val" id="v3"></span></div>
+          </div>
+          <p class="readout" id="readout"></p>
+        </div>
+        <p class="read">How the toy works: start with 2,000 open findings. Each week, add new findings. The bot opens a PR for coverage × open findings; merge rate of those merge. Engineers then fix up to the manual capacity. Ignored PRs = PRs opened but not merged: each one costs a reviewer's attention for nothing.</p>
+        <div class="quiz" data-quiz="feel"></div>
+      </section>
+
+      <!-- 4 -->
+      <section id="plain">
+        <div class="sec-head">
+          <span class="eyebrow">Section 4</span>
+          <h2>The team's world, dumbed down</h2>
+          <p>First, every acronym you're likely to hear, with how to say it. Then one card per concept the interviewers will assume you know: everyday picture, the parts, an example, and the takeaway.</p>
+        </div>
+        <div class="fold-tools">
+          <button class="chip" type="button" data-all="plain" data-open="1">Expand all cards</button>
+          <button class="chip" type="button" data-all="plain" data-open="0">Collapse all cards</button>
+        </div>
+        <div class="decoder-big" id="symbols">
+          <div class="pc-head"><span class="eyebrow">Acronym decoder (28): what they stand for and how to say them</span></div>
+          <div class="tbl symtab">
+            <table>
+              <thead><tr><th>Term</th><th>Say it</th><th>Stands for</th><th>What it means here</th></tr></thead>
+              <tbody>
+              <tr><td class="sym">1ES</td><td>"one-E-S"</td><td>One Engineering System</td><td>Microsoft's shared engineering tools and pipelines. This team's home.</td></tr>
+              <tr><td class="sym">CoreAI</td><td>"core A-I"</td><td>Microsoft's CoreAI organization</td><td>The org that owns developer platforms and AI tooling; 1ES sits inside it.</td></tr>
+              <tr><td class="sym">SFI</td><td>"S-F-I"</td><td>Secure Future Initiative</td><td>Microsoft's company-wide security program. The job post says "Secure Foundation Initiative"; ask which name the team uses.</td></tr>
+              <tr><td class="sym">DRI</td><td>"D-R-I"</td><td>Designated Responsible Individual</td><td>The on-call owner who answers when a service breaks.</td></tr>
+              <tr><td class="sym">IcM</td><td>"I-C-M"</td><td>Incident Management</td><td>Commonly reported name of Microsoft's internal incident tool. Don't claim you've used it.</td></tr>
+              <tr><td class="sym">KPI</td><td>"K-P-I"</td><td>Key Performance Indicator</td><td>A number that says if a policy works, e.g. % of repos with no critical vulnerabilities.</td></tr>
+              <tr><td class="sym">CVE</td><td>"C-V-E"</td><td>Common Vulnerabilities and Exposures</td><td>The public ID for a known vulnerability, e.g. CVE-2021-44228 (Log4Shell).</td></tr>
+              <tr><td class="sym">CVSS</td><td>"C-V-S-S"</td><td>Common Vulnerability Scoring System</td><td>Severity score 0 to 10. How bad it would be if exploited.</td></tr>
+              <tr><td class="sym">EPSS</td><td>"E-P-S-S"</td><td>Exploit Prediction Scoring System</td><td>Probability (0 to 1) a vulnerability gets exploited in the next 30 days.</td></tr>
+              <tr><td class="sym">KEV</td><td>"kev" or "K-E-V"</td><td>Known Exploited Vulnerabilities</td><td>CISA's list of vulnerabilities attackers are actually using. Fix these first.</td></tr>
+              <tr><td class="sym">GHSA</td><td>"G-H-S-A"</td><td>GitHub Security Advisory</td><td>An entry in the GitHub Advisory Database, which Dependabot reads.</td></tr>
+              <tr><td class="sym">SCA</td><td>"S-C-A"</td><td>Software Composition Analysis</td><td>Scanning your dependencies for known vulnerabilities. What Dependabot alerts do.</td></tr>
+              <tr><td class="sym">SAST</td><td>"sast"</td><td>Static Application Security Testing</td><td>Scanning your own source code for bugs, e.g. CodeQL.</td></tr>
+              <tr><td class="sym">DAST</td><td>"dast"</td><td>Dynamic Application Security Testing</td><td>Testing a running app by attacking it.</td></tr>
+              <tr><td class="sym">SBOM</td><td>"S-bomb"</td><td>Software Bill of Materials</td><td>The ingredient list of a build: every package and version.</td></tr>
+              <tr><td class="sym">SLSA</td><td>"salsa"</td><td>Supply-chain Levels for Software Artifacts</td><td>A framework for proving how a build was made (provenance).</td></tr>
+              <tr><td class="sym">GHAS</td><td>"G-H-A-S"</td><td>GitHub Advanced Security</td><td>GitHub's paid security bundle: code scanning, secret scanning, dependency review. Also offered for Azure DevOps.</td></tr>
+              <tr><td class="sym">ADO</td><td>"A-D-O"</td><td>Azure DevOps</td><td>Microsoft's repos and pipelines product. Many internal repos live here.</td></tr>
+              <tr><td class="sym">semver</td><td>"sem-ver"</td><td>Semantic Versioning</td><td>MAJOR.MINOR.PATCH. A major bump may break your code.</td></tr>
+              <tr><td class="sym">STRIDE</td><td>"stride"</td><td>Spoofing, Tampering, Repudiation, Info disclosure, Denial of service, Elevation of privilege</td><td>Microsoft's own threat-modeling checklist. Expect them to know it well.</td></tr>
+              <tr><td class="sym">OWASP</td><td>"OH-wasp"</td><td>Open Worldwide Application Security Project</td><td>Nonprofit behind the Top 10 lists and the Agentic Security Initiative you presented on.</td></tr>
+              <tr><td class="sym">MCP</td><td>"M-C-P"</td><td>Model Context Protocol</td><td>A standard way to give an AI model tools and data. You built a custom implementation.</td></tr>
+              <tr><td class="sym">ADK</td><td>"A-D-K"</td><td>(Google) Agent Development Kit</td><td>The framework your multi-agent system is built on.</td></tr>
+              <tr><td class="sym">RAG</td><td>"rag"</td><td>Retrieval-Augmented Generation</td><td>Look things up first, then let the model answer from what it found.</td></tr>
+              <tr><td class="sym">MTTR</td><td>"M-T-T-R"</td><td>Mean Time To Remediate (or Recover)</td><td>Average time from finding a problem to fixing it. A classic remediation KPI.</td></tr>
+              <tr><td class="sym">RCA</td><td>"R-C-A"</td><td>Root Cause Analysis</td><td>Finding why an incident happened, after it's mitigated.</td></tr>
+              <tr><td class="sym">IC3</td><td>"I-C-three"</td><td>Individual Contributor level 3</td><td>The career band for this role (Software Engineer 2).</td></tr>
+              <tr><td class="sym">AA</td><td>"A-A"</td><td>"As Appropriate" interviewer</td><td>Commonly reported: a senior final interviewer in a Microsoft loop. Treat it as the most important conversation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="trio">
+          <article class="plain-card" id="dependabot">
+            <div class="pc-head"><span class="step">1</span><h3>How Dependabot works: a smoke alarm that also hands you the fix</h3></div>
+            <p class="picture">Picture a smoke alarm that, when it goes off, also slides the right fire extinguisher under your door. Dependabot watches your project's ingredient list, notices when one ingredient has a known problem, and opens a pull request that swaps in a safe version.</p>
+            <div class="recipe">
+              <div>Alerts</div><p>Compares your dependencies with the GitHub Advisory Database and flags the vulnerable ones.</p>
+              <div>Security updates</div><p>Automatically opens a PR that bumps a vulnerable package to the lowest version that fixes it.</p>
+              <div>Version updates</div><p>Opens PRs on a schedule to keep packages current, configured in <span class="mono">.github/dependabot.yml</span>.</p>
+              <div>Grouped updates</div><p>Bundles several bumps into one PR so teams aren't buried in tiny PRs.</p>
+            </div>
+            <p class="example">This team's twist: do this across Microsoft's repos (on GitHub and, very likely, Azure DevOps), and go beyond version bumps to fixes that need real code changes, which is where agents come in. Ask in the interview which repos and ecosystems they cover.</p>
+            <p class="takeaway">Dependabot is detection plus a proposed fix. The hard part at scale is getting the fix merged without breaking the build.</p>
+            <div class="quiz" data-quiz="dependabot"></div>
+          </article>
+
+          <article class="plain-card" id="semver">
+            <div class="pc-head"><span class="step">2</span><h3>Why a "simple" version bump breaks builds</h3></div>
+            <p class="picture">Your app uses package A. Package A uses package B. You never chose B, but you ship it anyway. When B has a vulnerability, you can't just change one line: you may need a new A that allows a safe B.</p>
+            <div class="recipe">
+              <div>Direct dependency</div><p>A package you list yourself.</p>
+              <div>Transitive dependency</div><p>A package your packages pull in. Most vulnerabilities live here.</p>
+              <div>Lockfile</div><p>Pins exact versions (and often hashes) of everything, so every build gets the same ingredients.</p>
+              <div>semver 2.3.1 → 2.3.2</div><p>PATCH: bug fix, should be safe.</p>
+              <div>2.3.1 → 2.4.0</div><p>MINOR: new features, should not break.</p>
+              <div>2.3.1 → 3.0.0</div><p>MAJOR: may break your code. Needs a human or a smart agent.</p>
+            </div>
+            <p class="example">Your own link: at eBay you moved shared logic into libraries and cut duplication from about 20% to about 5%. Shared libraries are exactly the kind of thing that makes upgrades one change instead of fifty.</p>
+            <p class="takeaway">Patch bumps are robot work. Major bumps and transitive conflicts are where agents (and judgment) earn their keep.</p>
+            <div class="quiz" data-quiz="semver"></div>
+          </article>
+
+          <article class="plain-card" id="prio">
+            <div class="pc-head"><span class="step">3</span><h3>What to fix first: severity is not the same as danger</h3></div>
+            <p class="picture">A hospital triage nurse doesn't treat patients in the order they arrived, or by how scary the injury looks. They ask: how bad is it, how likely is it to get worse, and is it happening right now?</p>
+            <div class="recipe">
+              <div>CVSS (0 to 10)</div><p>How bad if exploited. Bands: Low 0.1 to 3.9, Medium 4.0 to 6.9, High 7.0 to 8.9, Critical 9.0 to 10.0.</p>
+              <div>EPSS (0 to 1)</div><p>How likely to be exploited in the next 30 days.</p>
+              <div>KEV list</div><p>Attackers are using it right now. Jumps the queue.</p>
+              <div>Reachability</div><p>Does your code actually call the vulnerable function? If not, risk is lower.</p>
+              <div>Exposure</div><p>Internet-facing service vs internal tool.</p>
+            </div>
+            <div class="hbars" id="prioBars"></div>
+            <p class="example">Toy example above: a CVSS 9.8 bug in an unreachable code path can matter less than a CVSS 7.5 bug on the KEV list in an internet-facing service. "Analyze data to identify opportunities ... and prioritize work" in the job post means this.</p>
+            <p class="takeaway">Prioritize by real risk (severity × likelihood × exposure), and say which data you'd use.</p>
+            <div class="quiz" data-quiz="prio"></div>
+          </article>
+
+          <article class="plain-card" id="stride">
+            <div class="pc-head"><span class="step">4</span><h3>Threat-modeling a fix-writing agent with STRIDE</h3></div>
+            <p class="picture">Before you hire a contractor with keys to your house, you think about what could go wrong: someone pretending to be them, them changing things you didn't ask for, losing the keys. STRIDE is that list, for software. Microsoft created it, so interviewers will know it well.</p>
+            <div class="recipe">
+              <div>S: Spoofing</div><p>Someone pretends to be the bot and opens a malicious "fix" PR. Defense: signed commits, verified bot identity.</p>
+              <div>T: Tampering</div><p>A poisoned package or advisory makes the agent install something bad. Defense: lockfile hashes, trusted registries.</p>
+              <div>R: Repudiation</div><p>No one can tell what the agent did or why. Defense: audit log of every action and prompt.</p>
+              <div>I: Info disclosure</div><p>The agent leaks secrets from the repo into a PR or log. Defense: secret scanning, redaction.</p>
+              <div>D: Denial of service</div><p>The agent floods teams with PRs or burns CI capacity. Defense: rate limits, grouped PRs.</p>
+              <div>E: Elevation of privilege</div><p>Prompt injection in an issue or README makes the agent act beyond its task. Defense: least-privilege tokens, no merge rights, human review.</p>
+            </div>
+            <p class="example">Your bridge: your CISSE 2025 talk used the OWASP Agentic Security Initiative lens on Google ADK agents. Be ready to map your talk's threats onto STRIDE in one breath: "Tool misuse is mostly Elevation of privilege; memory poisoning is Tampering." Refresh your own slides first so you quote your talk, not this page.</p>
+            <p class="takeaway">Prompt injection is the agent-era version of Elevation of privilege. Lead with it.</p>
+            <div class="quiz" data-quiz="stride"></div>
+          </article>
+
+          <article class="plain-card" id="iso">
+            <div class="pc-head"><span class="step">5</span><h3>Isolation, integrity, certificates: the three preferred skills you're thin on</h3></div>
+            <p class="picture">Isolation is a sandbox with walls: the agent plays inside and can't reach the rest of the house. Integrity is a tamper-evident seal: you can tell if something was changed. Certificates are ID cards signed by someone everyone trusts.</p>
+            <div class="recipe">
+              <div>Isolation</div><p>Run each agent job in a throwaway container or VM, with no network access except the package registry, and a token scoped to one repo and one branch.</p>
+              <div>Integrity checking</div><p>Hashes in lockfiles (does this file match what we expected?), signed commits, build provenance (SLSA).</p>
+              <div>Certificates</div><p>X.509 certificates prove identity for TLS and code signing. Expired or rotated certs are a classic source of outages.</p>
+              <div>Least privilege</div><p>Give the bot only the permissions the task needs: open PRs, not merge them; read one repo, not all.</p>
+            </div>
+            <p class="example">Your adjacent evidence: Okta user-assignment testing at CloudEagle (98%+ accuracy across 15 apps and 500 users) is access control; you built an authentication layer at Worldwide American and JWT/Auth0 route protection at CodeDay. Say "adjacent," not "expert."</p>
+            <p class="takeaway">For any design question, say where the sandbox walls are, how you'd detect tampering, and what the token can and cannot do.</p>
+            <div class="quiz" data-quiz="iso"></div>
+          </article>
+
+          <article class="plain-card" id="evals">
+            <div class="pc-head"><span class="step">6</span><h3>Evaluating an agent: grading homework before it's handed in</h3></div>
+            <p class="picture">A teacher doesn't trust a student because they sound confident. They grade the work against an answer key, then watch how the student does on new problems. Agent evaluation is the same: an answer key first, then real-world results.</p>
+            <div class="recipe">
+              <div>Offline eval set</div><p>Past vulnerabilities with known good fixes. Run the agent, compare.</p>
+              <div>Hard checks</div><p>Does it build? Do tests pass? Does a re-scan show the finding is gone?</p>
+              <div>Fix rate</div><p>Fixed findings ÷ attempted findings.</p>
+              <div>False-fix rate</div><p>PRs that pass checks but don't really fix it, or break behavior.</p>
+              <div>Online metrics</div><p>Merge rate, time to merge, reverts within 30 days, human edits needed before merge.</p>
+              <div>LLM-as-judge</div><p>Useful for scale, but check it against human labels; it can be fooled.</p>
+            </div>
+            <p class="example">Honest framing for you: "I tracked RAG experiments in MLflow, but I haven't run formal agent evals. Here's how I'd build one for this team." Then walk the recipe above. Better still: build the small Dependabot-fixing agent from your audit and measure its CI pass rate before the interview.</p>
+            <p class="takeaway">Deterministic checks gate the PR; merge and revert rates tell you if teams trust it.</p>
+            <div class="quiz" data-quiz="evals"></div>
+          </article>
+
+          <article class="plain-card" id="dri">
+            <div class="pc-head"><span class="step">7</span><h3>Being the DRI: stop the bleeding, then find out why</h3></div>
+            <p class="picture">An ER doctor stops the bleeding before asking how the accident happened. On-call works the same way: mitigate first, root-cause later.</p>
+            <div class="recipe">
+              <div>Detect</div><p>Alerts, dashboards (you used Slack alerts and Grafana at eBay).</p>
+              <div>Triage</div><p>How many customers? Getting worse?</p>
+              <div>Mitigate</div><p>Roll back, turn off a flag, scale up. Restore service.</p>
+              <div>Communicate</div><p>Status updates to stakeholders.</p>
+              <div>RCA</div><p>Find the root cause (you used Log4j logs and monitoring at eBay).</p>
+              <div>Prevent</div><p>Postmortem actions: tests, alerts, guardrails.</p>
+            </div>
+            <p class="example">Your link: Control Center itself was a tool for this. It surfaced recent changes in under 10 minutes so on-call engineers could find what to roll back. That's a strong "I built tools for DRIs" angle.</p>
+            <p class="takeaway">"Mitigate first" is the phrase they want to hear. And you have one incident story to prepare in detail.</p>
+            <div class="quiz" data-quiz="dri"></div>
+          </article>
+
+          <article class="plain-card" id="prq">
+            <div class="pc-head"><span class="step">8</span><h3>What makes a remediation PR "high quality"</h3></div>
+            <p class="picture">A good contractor leaves a note: what they fixed, why, how they tested it, and how to undo it. A bad one leaves a mess and a bill.</p>
+            <div class="recipe">
+              <div>Small</div><p>One finding (or one grouped set) per PR.</p>
+              <div>Explained</div><p>Links the CVE/advisory, severity, and the changelog of the new version.</p>
+              <div>Green</div><p>Builds and passes tests before a human ever sees it.</p>
+              <div>Safe to undo</div><p>Easy rollback; no unrelated changes.</p>
+              <div>Respectful</div><p>Rate-limited, follows the repo's conventions, doesn't reopen what a team closed on purpose.</p>
+            </div>
+            <p class="example">You wrote a blog post on exactly this: "Simple and Better Pull Requests" (dev.to, 2022). Mention it.</p>
+            <p class="takeaway">A high-quality remediation PR is one a busy engineer can merge in under a minute with confidence.</p>
+            <div class="quiz" data-quiz="prq"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section id="glossary">
+        <div class="sec-head">
+          <span class="eyebrow">Section 5</span>
+          <h2>Glossary</h2>
+          <p>Search or filter. Each term has a plain meaning, your angle on it, and a line to say if it comes up.</p>
+        </div>
+        <div class="gtools">
+          <div class="fold-tools"><button class="chip" type="button" id="expandTerms">Show all details</button><button class="chip" type="button" id="collapseTerms">Hide all details</button></div>
+          <input class="search" id="q" type="search" placeholder="Search terms, e.g. lockfile, EPSS, prompt injection" aria-label="Search the glossary">
+          <div class="cats" role="group" aria-label="Filter by topic">
+            <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-cat="deps" aria-pressed="false">Dependencies</button>
+            <button class="chip" type="button" data-cat="sec" aria-pressed="false">Security</button>
+            <button class="chip" type="button" data-cat="agents" aria-pressed="false">AI agents</button>
+            <button class="chip" type="button" data-cat="ops" aria-pressed="false">Operations</button>
+            <button class="chip" type="button" data-cat="ms" aria-pressed="false">Microsoft &amp; the loop</button>
+          </div>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="glist" id="glist">
+          <div class="group">
+            <h3>Dependencies</h3>
+            <article class="term" data-cat="deps"><h4>Dependency <span class="aka">also: package, library, component</span></h4><p class="plain">Code someone else wrote that your project uses.</p><dl class="facets"><dt>Your angle</dt><dd>At eBay you built shared libraries other services depended on.</dd><dt>If asked</dt><dd class="ask">"Most of a modern app is other people's code, so most vulnerabilities arrive through dependencies."</dd></dl></article>
+            <article class="term" data-cat="deps"><h4>Transitive dependency</h4><p class="plain">A dependency of your dependency. You didn't pick it, but you ship it.</p><dl class="facets"><dt>Your angle</dt><dd>Explain why bumps break builds: the safe version of B may need a new version of A.</dd><dt>If asked</dt><dd class="ask">"Transitive vulnerabilities are the hard ones because the fix lives one or more layers away."</dd></dl></article>
+            <article class="term" data-cat="deps"><h4>Lockfile <span class="aka">e.g. package-lock.json, poetry.lock</span></h4><p class="plain">A file that pins the exact version (and often a hash) of every package so builds are repeatable.</p><dl class="facets"><dt>Your angle</dt><dd>Lockfile hashes are also integrity checking, one of the preferred skills.</dd><dt>If asked</dt><dd class="ask">"A remediation PR usually changes the manifest and regenerates the lockfile."</dd></dl></article>
+            <article class="term" data-cat="deps"><h4>Semantic versioning <span class="aka">semver</span></h4><p class="plain">MAJOR.MINOR.PATCH. Major may break you; minor adds features; patch fixes bugs.</p><dl class="facets"><dt>Your angle</dt><dd>Maven builds at eBay used versioned artifacts the same way.</dd><dt>If asked</dt><dd class="ask">"Patch bumps can be auto-merged with tests; majors need review or an agent that adapts the code."</dd></dl></article>
+            <article class="term" data-cat="deps"><h4>Security update vs version update</h4><p class="plain">Dependabot security updates fix a known vulnerability; version updates just keep packages current on a schedule.</p><dl class="facets"><dt>Your angle</dt><dd>Shows you understand the product without claiming you've operated it.</dd><dt>If asked</dt><dd class="ask">"Security updates go to the minimum patched version, to keep the change small."</dd></dl></article>
+            <article class="term" data-cat="deps"><h4>Grouped updates</h4><p class="plain">Several dependency bumps combined into one PR.</p><dl class="facets"><dt>Your angle</dt><dd>Fits your "fewer, better PRs" point from the simulator.</dd><dt>If asked</dt><dd class="ask">"Grouping trades a smaller blast radius for less review noise; I'd group by ecosystem and risk."</dd></dl></article>
+            <article class="term" data-cat="deps"><h4>SBOM</h4><p class="plain">Software Bill of Materials: the full ingredient list of a build.</p><dl class="facets"><dt>Your angle</dt><dd>An SBOM is how you'd find every repo affected by a new CVE quickly.</dd><dt>If asked</dt><dd class="ask">"With SBOMs across the company, 'who uses this vulnerable package?' becomes a query, not a hunt."</dd></dl></article>
+          </div>
+          <div class="group">
+            <h3>Security</h3>
+            <article class="term" data-cat="sec"><h4>CVE</h4><p class="plain">A public ID for a known vulnerability.</p><dl class="facets"><dt>Your angle</dt><dd>Log4Shell (CVE-2021-44228) hit Log4j, which you used at eBay. Good concrete example.</dd><dt>If asked</dt><dd class="ask">"Log4Shell is the textbook case for why fast, company-wide remediation matters."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>CVSS</h4><p class="plain">A 0 to 10 severity score. 9.0 and up is Critical.</p><dl class="facets"><dt>Your angle</dt><dd>Use it as one input to prioritization, not the only one.</dd><dt>If asked</dt><dd class="ask">"CVSS says how bad; it doesn't say how likely. I'd combine it with EPSS, KEV and reachability."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>EPSS</h4><p class="plain">Probability a vulnerability is exploited in the next 30 days.</p><dl class="facets"><dt>Your angle</dt><dd>Your analyst background: you're comfortable reasoning with probabilities and data quality.</dd><dt>If asked</dt><dd class="ask">"EPSS helps pick the handful of criticals that actually get attacked."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>KEV catalog</h4><p class="plain">CISA's list of vulnerabilities known to be exploited in the wild.</p><dl class="facets"><dt>Your angle</dt><dd>A simple, defensible "fix these first" rule.</dd><dt>If asked</dt><dd class="ask">"Anything on KEV goes to the top of the queue regardless of CVSS."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>Threat modeling</h4><p class="plain">Thinking through how a system could be attacked before an attacker does.</p><dl class="facets"><dt>Your angle</dt><dd>Your CISSE 2025 presentation on Google ADK agents.</dd><dt>If asked</dt><dd class="ask">"I start with a diagram of trust boundaries, then walk STRIDE at each boundary."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>STRIDE</h4><p class="plain">Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.</p><dl class="facets"><dt>Your angle</dt><dd>Microsoft invented it. Map your OWASP agentic threats onto it.</dd><dt>If asked</dt><dd class="ask">"For an agent, Elevation of privilege via prompt injection is the top risk."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>Prompt injection</h4><p class="plain">Hidden instructions in data (an issue, README, web page) that hijack an AI agent.</p><dl class="facets"><dt>Your angle</dt><dd>Central to your agent threat-modeling work.</dd><dt>If asked</dt><dd class="ask">"Treat every repo file as untrusted input; the agent's permissions, not its prompt, are the real guardrail."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>Least privilege</h4><p class="plain">Give each identity only the access it needs, nothing more.</p><dl class="facets"><dt>Your angle</dt><dd>Okta assignment testing at CloudEagle was about correct access.</dd><dt>If asked</dt><dd class="ask">"The bot can open PRs on one repo; it can't merge, and its token expires after the job."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>Isolation <span class="aka">sandboxing</span></h4><p class="plain">Running untrusted work where it can't reach anything else.</p><dl class="facets"><dt>Your angle</dt><dd>Thin in your profile; prepare a crisp answer.</dd><dt>If asked</dt><dd class="ask">"Each agent run gets a fresh container, no secrets, and network access only to the package registry."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>Integrity checking</h4><p class="plain">Verifying that code or packages haven't been changed by someone they shouldn't have.</p><dl class="facets"><dt>Your angle</dt><dd>Thin in your profile; tie to lockfile hashes and signed commits.</dd><dt>If asked</dt><dd class="ask">"Hashes in the lockfile, signed commits from the bot, and build provenance."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>Certificate <span class="aka">X.509</span></h4><p class="plain">A digital ID card signed by a trusted authority, used for TLS and code signing.</p><dl class="facets"><dt>Your angle</dt><dd>Thin in your profile. Know the basics: issuance, expiry, rotation.</dd><dt>If asked</dt><dd class="ask">"Expiring certs are a remediation problem too: find them early, rotate automatically."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>Supply-chain attack</h4><p class="plain">Attacking you through a tool or package you trust, instead of directly.</p><dl class="facets"><dt>Your angle</dt><dd>Why a remediation bot must never pull from untrusted sources.</dd><dt>If asked</dt><dd class="ask">"The remediation pipeline is itself part of the supply chain, so it needs the same protection."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>Defense in depth</h4><p class="plain">Several layers of protection, so one failure doesn't mean a breach.</p><dl class="facets"><dt>Your angle</dt><dd>The job post names it next to remediation.</dd><dt>If asked</dt><dd class="ask">"Fixing the vulnerability is one layer; guardrails that stop the next one are another."</dd></dl></article>
+          </div>
+          <div class="group">
+            <h3>AI agents</h3>
+            <article class="term" data-cat="agents"><h4>Agent</h4><p class="plain">An AI model that can take actions with tools (read files, run tests, open PRs), not just chat.</p><dl class="facets"><dt>Your angle</dt><dd>Your Google ADK multi-agent framework with a Supervisor Agent.</dd><dt>If asked</dt><dd class="ask">"An agent is a model plus tools plus a loop; the tools decide how much damage it can do."</dd></dl></article>
+            <article class="term" data-cat="agents"><h4>Supervisor agent <span class="aka">orchestrator</span></h4><p class="plain">An agent that splits a task and hands parts to specialist agents.</p><dl class="facets"><dt>Your angle</dt><dd>Yours coordinates retrieval, summarization and reasoning agents.</dd><dt>If asked</dt><dd class="ask">"For remediation I'd split: one agent finds the fix, one runs and reads tests, one writes the PR description."</dd></dl></article>
+            <article class="term" data-cat="agents"><h4>MCP</h4><p class="plain">Model Context Protocol: a standard plug for giving models tools and data.</p><dl class="facets"><dt>Your angle</dt><dd>You built a custom MCP implementation.</dd><dt>If asked</dt><dd class="ask">"MCP makes tools reusable across agents, which also means each tool needs its own permission check."</dd></dl></article>
+            <article class="term" data-cat="agents"><h4>Agent evaluation <span class="aka">evals</span></h4><p class="plain">Measuring whether an agent's outputs are correct, safe and useful, on a fixed test set and in production.</p><dl class="facets"><dt>Your angle</dt><dd>Your main gap. Know the recipe in card 6.</dd><dt>If asked</dt><dd class="ask">"I haven't run formal agent evals yet. I'd start with past vulnerabilities with known fixes and measure fix rate and false-fix rate."</dd></dl></article>
+            <article class="term" data-cat="agents"><h4>LLM-as-judge</h4><p class="plain">Using one model to grade another model's output.</p><dl class="facets"><dt>Your angle</dt><dd>Shows eval maturity if you name its weakness.</dd><dt>If asked</dt><dd class="ask">"Cheap and scalable, but I'd calibrate it against human labels before trusting it."</dd></dl></article>
+            <article class="term" data-cat="agents"><h4>RAG</h4><p class="plain">Look up relevant documents first, then let the model answer from them.</p><dl class="facets"><dt>Your angle</dt><dd>Gemma via Ollama, ChromaDB, FastAPI, MLflow, GitHub Actions to EC2.</dd><dt>If asked</dt><dd class="ask">"For remediation, RAG over changelogs and migration guides helps an agent handle major-version bumps."</dd></dl></article>
+            <article class="term" data-cat="agents"><h4>Human in the loop</h4><p class="plain">A person approves before the agent's action takes effect.</p><dl class="facets"><dt>Your angle</dt><dd>Pull-request review is a built-in human in the loop.</dd><dt>If asked</dt><dd class="ask">"The agent proposes; the owning team merges. Over time, high-confidence classes can earn auto-merge."</dd></dl></article>
+          </div>
+          <div class="group">
+            <h3>Operations</h3>
+            <article class="term" data-cat="ops"><h4>DRI</h4><p class="plain">Designated Responsible Individual: whoever is on call and owns the response.</p><dl class="facets"><dt>Your angle</dt><dd>eBay advertising on-call rotation.</dd><dt>If asked</dt><dd class="ask">"As DRI I mitigate first, communicate, then root-cause."</dd></dl></article>
+            <article class="term" data-cat="ops"><h4>Mitigation vs root cause</h4><p class="plain">Mitigation restores service now; root cause explains why it broke.</p><dl class="facets"><dt>Your angle</dt><dd>Control Center helped on-call engineers find the change to roll back.</dd><dt>If asked</dt><dd class="ask">"Rollback is the fastest mitigation, which is why knowing recent changes matters so much."</dd></dl></article>
+            <article class="term" data-cat="ops"><h4>Observability</h4><p class="plain">Being able to tell what a system is doing from its logs, metrics and traces.</p><dl class="facets"><dt>Your angle</dt><dd>Grafana, Log4j, Slack alerts at eBay.</dd><dt>If asked</dt><dd class="ask">"For a remediation service I'd watch PRs opened, merge rate, CI failures and queue lag."</dd></dl></article>
+            <article class="term" data-cat="ops"><h4>MTTR</h4><p class="plain">Mean time to remediate: average time from finding to fix.</p><dl class="facets"><dt>Your angle</dt><dd>Your eBay win is a time-to-identify improvement: hours to under 10 minutes.</dd><dt>If asked</dt><dd class="ask">"I'd track MTTR by severity, because a critical fixed in 30 days is very different from a low."</dd></dl></article>
+            <article class="term" data-cat="ops"><h4>Merge rate</h4><p class="plain">Share of opened PRs that get merged.</p><dl class="facets"><dt>Your angle</dt><dd>The quality signal from the simulator.</dd><dt>If asked</dt><dd class="ask">"Merge rate is the closest thing to 'do teams trust our PRs.'"</dd></dl></article>
+            <article class="term" data-cat="ops"><h4>Rate limiting</h4><p class="plain">Capping how much work a system sends at once.</p><dl class="facets"><dt>Your angle</dt><dd>Keeps the bot from flooding a team or overloading CI.</dd><dt>If asked</dt><dd class="ask">"Per-repo caps, so a team gets a few good PRs a week, not fifty."</dd></dl></article>
+            <article class="term" data-cat="ops"><h4>Idempotency</h4><p class="plain">Doing the same operation twice has the same effect as once.</p><dl class="facets"><dt>Your angle</dt><dd>Spring Batch jobs at eBay had to be safe to rerun.</dd><dt>If asked</dt><dd class="ask">"If the job retries, it must not open a second PR for the same finding."</dd></dl></article>
+          </div>
+          <div class="group">
+            <h3>Microsoft &amp; the loop</h3>
+            <article class="term" data-cat="ms"><h4>1ES</h4><p class="plain">One Engineering System: Microsoft's shared engineering tools and pipelines.</p><dl class="facets"><dt>Your angle</dt><dd>Your eBay work was the same kind of internal platform, at smaller scale.</dd><dt>If asked</dt><dd class="ask">"I like building for engineers as customers; their time is the product's KPI."</dd></dl></article>
+            <article class="term" data-cat="ms"><h4>Secure Future Initiative <span class="aka">SFI</span></h4><p class="plain">Microsoft's company-wide security program, announced in 2023. One of its published pillars is protecting engineering systems.</p><dl class="facets"><dt>Your angle</dt><dd>The job post calls it "Secure Foundation Initiative." Ask which name they use; don't correct them.</dd><dt>If asked</dt><dd class="ask">"How does this team's work show up in the initiative's KPIs?"</dd></dl></article>
+            <article class="term" data-cat="ms"><h4>Growth mindset</h4><p class="plain">Microsoft's stated culture: learn from mistakes, keep improving.</p><dl class="facets"><dt>Your angle</dt><dd>Career switch from finance to CS; teaching; learning agents from scratch.</dd><dt>If asked</dt><dd class="ask">Tell one real "I was wrong and changed course" story. Prepare it.</dd></dl></article>
+            <article class="term" data-cat="ms"><h4>Cloud background check</h4><p class="plain">Required on hire and every two years for this role.</p><dl class="facets"><dt>Your angle</dt><dd>Why every title and date on your resume must match records.</dd><dt>If asked</dt><dd class="ask">"Yes, I can meet the screening requirements."</dd></dl></article>
+            <article class="term" data-cat="ms"><h4>The loop</h4><p class="plain">The set of back-to-back interviews (commonly 3 to 5) after the recruiter screen.</p><dl class="facets"><dt>Your angle</dt><dd>Expect coding, a design discussion, and behavioral questions in every round.</dd><dt>If asked</dt><dd class="ask">Ask the recruiter for the format and languages allowed.</dd></dl></article>
+          </div>
+        </div>
+        <p class="nohits" id="nohits" hidden>No terms match. Try a shorter word, or choose "All".</p>
+        <div class="quiz" data-quiz="glossary"></div>
+      </section>
+
+      <!-- 6 -->
+      <section id="stories">
+        <div class="sec-head">
+          <span class="eyebrow">Section 6</span>
+          <h2>Your stories, with numbers</h2>
+          <p>Your best STAR stories (Situation/Task, Action, Result), each tagged with the questions it answers. Items marked <span class="x">prep</span> need details only you know.</p>
+        </div>
+        <div class="fold-tools">
+          <button class="chip" type="button" data-all="stories" data-open="1">Expand all stories</button>
+          <button class="chip" type="button" data-all="stories" data-open="0">Collapse all stories</button>
+        </div>
+        <div class="trio">
+          <article class="plain-card" id="s-control">
+            <div class="pc-head"><span class="step">A</span><h3>eBay Control Center: from hours to under 10 minutes</h3></div>
+            <div class="recipe">
+              <div>Situation</div><p>When ad revenue or key metrics dropped, engineers manually hunted for the change that caused it. In some cases that took hours.</p>
+              <div>Action</div><p>Integrated deployment and experimentation change data from ServiceNow into Control Center. Built Spring Batch jobs from ServiceNow and internal APIs into Elasticsearch, plus React/Ant Design views and validation rules.</p>
+              <div>Result</div><p>Relevant recent changes surfaced within 10 minutes, sometimes seconds depending on polling. You then used the data to get other teams to follow site-impacting change guidelines.</p>
+              <div>Use it for</div><p>"Tell me about your most impactful project." "Engineering systems." "Data-driven influence." "Supporting on-call engineers."</p>
+            </div>
+            <p class="note"><span class="x">prep</span> How many teams adopted the guidelines? What data convinced them? Who pushed back?</p>
+          </article>
+          <article class="plain-card" id="s-libs">
+            <div class="pc-head"><span class="step">B</span><h3>eBay shared libraries: duplication from ~20% to ~5%</h3></div>
+            <div class="recipe">
+              <div>Situation</div><p>Logic was copied across monolithic applications, so every change had to be made in many places.</p>
+              <div>Action</div><p>Designed Spring Boot microservices and shared libraries to decouple the logic.</p>
+              <div>Result</div><p>Duplication fell from about 20% to about 5%.</p>
+              <div>Use it for</div><p>"Reusing code." "Design decisions." "Making upgrades safer" (bridge to dependency remediation).</p>
+            </div>
+            <p class="note"><span class="x">prep</span> How did you measure duplication? Which tool or method?</p>
+          </article>
+          <article class="plain-card" id="s-oncall">
+            <div class="pc-head"><span class="step">C</span><h3>eBay on-call for advertising systems</h3></div>
+            <div class="recipe">
+              <div>Situation</div><p>Incidents in ad systems put revenue and the customer experience at risk.</p>
+              <div>Action</div><p>On-call rotation; triage from Slack alerts and Grafana; root cause analysis using Log4j logs; corrected metric data inaccuracies (revenue, clicks, impressions) with the team.</p>
+              <div>Result</div><p>Timely mitigation limited revenue impact.</p>
+              <div>Use it for</div><p>"Walk me through an incident." "DRI experience." "Working under pressure."</p>
+            </div>
+            <p class="note"><span class="x">prep</span> This story needs one real incident: what alerted, what you checked, how you mitigated, how long, what changed afterwards. It's the most likely behavioral question for a DRI role.</p>
+          </article>
+          <article class="plain-card" id="s-cisse">
+            <div class="pc-head"><span class="step">D</span><h3>Threat-modeling Google ADK agents (CISSE 2025)</h3></div>
+            <div class="recipe">
+              <div>Situation</div><p>Agents bring new attack surfaces (tool misuse, delegated authority, injected instructions) that classic threat models miss.</p>
+              <div>Action</div><p>Threat-modeled Google ADK agents through the OWASP Agentic Security Initiative lens, building on the multi-agent framework you designed; presented at CISSE 2025.</p>
+              <div>Result</div><p>Conference presentation at CISSE 2025, co-authored with S. Chung.</p>
+              <div>Use it for</div><p>"Software security experience." "Threat modeling." "Why this team." Design questions about agent guardrails.</p>
+            </div>
+            <p class="note"><span class="x">prep</span> Your top three threats and the mitigation you recommended for each. Map them to STRIDE.</p>
+          </article>
+          <article class="plain-card" id="s-adk">
+            <div class="pc-head"><span class="step">E</span><h3>Multi-agent framework and RAG pipeline</h3></div>
+            <div class="recipe">
+              <div>Situation</div><p>Research workflows needed retrieval, summarization and reasoning steps a single model call handled poorly.</p>
+              <div>Action</div><p>Supervisor Agent on Google ADK with a custom MCP implementation coordinating specialist agents. Separately, RAG chat with Gemma (Ollama), ChromaDB, FastAPI, MLflow experiment tracking, GitHub Actions deploys to EC2.</p>
+              <div>Result</div><p>Part of a public portfolio of 30+ shipped projects used by faculty and students.</p>
+              <div>Use it for</div><p>"Building agents." "CI/CD." "Recent technical project."</p>
+            </div>
+            <p class="note"><span class="x">prep</span> How did you know the agents worked? Any numbers, even informal ones (test questions answered correctly, user feedback)?</p>
+          </article>
+          <article class="plain-card" id="s-okta">
+            <div class="pc-head"><span class="step">F</span><h3>CloudEagle: Okta access validation at 98%+</h3></div>
+            <div class="recipe">
+              <div>Situation</div><p>A pre-launch vendor management platform (later YC-backed) had to assign SaaS access correctly through Okta.</p>
+              <div>Action</div><p>Python scripts testing Okta user-assignment APIs across 15 applications and 500 unique users.</p>
+              <div>Result</div><p>98%+ assignment accuracy, fewer access inconsistencies. Also: 50% faster SaaS ingestion into MongoDB.</p>
+              <div>Use it for</div><p>"Security experience" (identity and access), "automation," "testing."</p>
+            </div>
+          </article>
+          <article class="plain-card" id="s-vets">
+            <div class="pc-head"><span class="step">G</span><h3>AWS Military Apprenticeship: 40 of 43 placed</h3></div>
+            <div class="recipe">
+              <div>Situation</div><p>Veterans needed a fast route into AWS systems-developer roles.</p>
+              <div>Action</div><p>Ran two 17-week programs; redesigned the learning platform; rebalanced instructor and TA workloads; led 5 instructors and 5 TAs.</p>
+              <div>Result</div><p>40 of 43 moved on to AWS teams; operating cost down 40% ($72,000 over two years).</p>
+              <div>Use it for</div><p>"Leadership." "Working with stakeholders." "Growth mindset." Keep it short; this is an engineering role.</p>
+            </div>
+          </article>
+        </div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Question type</th><th>Best story</th><th>Backup</th></tr></thead>
+            <tbody>
+              <tr><td>Most impactful project</td><td>A · Control Center</td><td>D · CISSE threat model</td></tr>
+              <tr><td>Influenced other teams</td><td>A · change guidelines</td><td>G · apprenticeship</td></tr>
+              <tr><td>Production incident / DRI</td><td>C · on-call</td><td>A · built for on-call</td></tr>
+              <tr><td>Security</td><td>D · CISSE</td><td>F · Okta</td></tr>
+              <tr><td>Agents / AI</td><td>E · ADK framework</td><td>D · CISSE</td></tr>
+              <tr><td>Code reuse / design</td><td>B · shared libraries</td><td>Worldwide American, −80% response time</td></tr>
+              <tr><td>Data analysis to prioritize</td><td>C · metric inaccuracies</td><td>Thomson Reuters database validation</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="read">How to read it: pick the left story first; use the backup if they ask for "another example." Don't use the same story twice in one interview.</p>
+        <div class="quiz" data-quiz="stories"></div>
+      </section>
+
+      <!-- 7 -->
+      <section id="questions">
+        <div class="sec-head">
+          <span class="eyebrow">Section 7</span>
+          <h2>Tough questions</h2>
+          <p>Direct answer first, then why, then a line to say. Each is tagged with what it's really probing.</p>
+        </div>
+        <div class="qa-tools">
+          <button class="chip" type="button" id="openAll">Open all</button>
+          <button class="chip" type="button" id="closeAll">Close all</button>
+        </div>
+        <div class="qa">
+          <details><summary><span>Design a service that opens fix PRs for vulnerable dependencies across thousands of repos.</span><span class="lvl">system design</span></summary>
+            <div class="ans">
+              <p>Walk it as a pipeline, and say the trade-offs out loud.</p>
+              <ul>
+                <li><b>Inventory:</b> which repos, which ecosystems, what dependencies (SBOMs or manifest scans).</li>
+                <li><b>Ingest:</b> advisories (GitHub Advisory Database, CVE feeds) matched to inventory → findings.</li>
+                <li><b>Prioritize:</b> severity × exploit likelihood × exposure; KEV first.</li>
+                <li><b>Fix:</b> worker jobs in isolated containers compute the minimum safe version, update manifest and lockfile, build, test, re-scan.</li>
+                <li><b>Deliver:</b> open a PR only if green; group related bumps; per-repo rate limits; idempotent so retries don't duplicate PRs.</li>
+                <li><b>Measure:</b> merge rate, time to merge, reverts, MTTR by severity; dashboards and alerts for the service itself.</li>
+              </ul>
+              <p>Say: "The service's real product is merged fixes, so I'd optimize for merge rate, not PR count."</p>
+            </div></details>
+          <details><summary><span>How would you use an AI agent for fixes a version bump can't handle, and how would you know it works?</span><span class="lvl">agents + evaluation</span></summary>
+            <div class="ans">
+              <p>Agent proposes a code change (e.g., adapting to a major-version API change); deterministic checks gate it: build, tests, re-scan. Offline, evaluate on past vulnerabilities with known fixes (fix rate, false-fix rate). Online, track merge rate, human edits before merge, and reverts.</p>
+              <p>Be honest: you haven't run formal agent evals. Then show you know how.</p>
+              <p>Say: "I'd never let the model's confidence be the gate. Tests and a re-scan are the gate; the model just has to get past them."</p>
+            </div></details>
+          <details><summary><span>Threat-model an agent with write access to source repositories.</span><span class="lvl">security depth</span></summary>
+            <div class="ans">
+              <p>Draw the trust boundaries (repo content → agent → tools → GitHub/ADO API), then STRIDE. Top risk: prompt injection through repo content leading to elevation of privilege. Mitigations: least-privilege, short-lived tokens; no merge rights; sandboxed runs with no secrets; audit logs; signed bot commits; rate limits.</p>
+              <p>Say: "I treat every file in the repo as untrusted input. The agent's permissions are the guardrail, not its instructions." Then connect to your CISSE talk.</p>
+            </div></details>
+          <details><summary><span>Have you used Dependabot?</span><span class="lvl">gap</span></summary>
+            <div class="ans">
+              <p>Answer honestly; your profile doesn't confirm it. Then show you understand it and why it's hard at scale.</p>
+              <p>Say: "Not in a production setting. I know how it works: alerts from the advisory database, security updates to the minimum patched version, version updates via dependabot.yml. What interests me is the part it doesn't solve on its own: getting fixes merged at scale and handling bumps that need code changes." If you build the small agent project from your audit first, mention it here.</p>
+            </div></details>
+          <details><summary><span>You don't have C# or Azure experience. Why should we hire you?</span><span class="lvl">gap</span></summary>
+            <div class="ans">
+              <p>The job lists Java and Python as accepted. Your depth is in Java/Spring services, which maps closely to C#/.NET. Don't claim C#.</p>
+              <p>Say: "My production work is Java and Spring, which is close to C#. I've moved between stacks before (Java at eBay, Python and TypeScript for AI work), and I'd expect to be productive in C# quickly."</p>
+            </div></details>
+          <details><summary><span>Your current title is Student Worker. Is that really engineering experience?</span><span class="lvl">framing</span></summary>
+            <div class="ans">
+              <p>Yes, and own the title. It's "Student Worker" because you're enrolled; the work is engineering: shipped agents, RAG systems, CI/CD to EC2. Your production industry experience is eBay and the earlier SWE roles.</p>
+              <p>Say: "The title reflects that I'm a student there. The work is what's on the resume: I designed and shipped the agent framework and the RAG pipeline. My production, on-call experience is from eBay."</p>
+            </div></details>
+          <details><summary><span>Why did you leave eBay, and what have you done since 2023?</span><span class="lvl">career gap</span></summary>
+            <div class="ans">
+              <p><span class="x">prep</span> Your profile doesn't say why the eBay contract ended. Write a one-sentence, true answer and practice it. Keep it neutral and short, then pivot to what you built since: agents, RAG, the CISSE talk, an MBA, now a Data Science master's.</p>
+              <p>Say (shape only): "[True reason in one sentence]. Since then I've focused on AI engineering: I built and shipped agent and RAG systems and published security research on agents, which is exactly why this role fits."</p>
+            </div></details>
+          <details><summary><span>Tell me about a time you got teams to change how they work.</span><span class="lvl">behavioral · influence</span></summary>
+            <div class="ans">
+              <p>Story A: site-impacting change guidelines at eBay, backed by Control Center data. Lead with the data, then the outcome.</p>
+              <p><span class="x">prep</span> Number of teams, the specific guideline, the objection you faced.</p>
+            </div></details>
+          <details><summary><span>Walk me through a production incident you handled.</span><span class="lvl">behavioral · DRI</span></summary>
+            <div class="ans">
+              <p>Story C. Structure: detect → triage → mitigate → communicate → root cause → prevention.</p>
+              <p><span class="x">prep</span> You need one specific incident. Without it, this is your weakest answer.</p>
+            </div></details>
+          <details><summary><span>How would you prioritize 10,000 open findings?</span><span class="lvl">data analysis</span></summary>
+            <div class="ans">
+              <p>Bucket by real risk: KEV first, then high EPSS with high CVSS, then reachable and internet-facing. Batch by fix type: thousands of findings may share one package bump. Measure burn-down by bucket.</p>
+              <p>Say: "Often 10,000 findings are really a few hundred fixes, because the same vulnerable package shows up everywhere. I'd find those first."</p>
+            </div></details>
+          <details><summary><span>What would you do in your first 90 days?</span><span class="lvl">motivation</span></summary>
+            <div class="ans">
+              <ul>
+                <li>Days 1–30: learn the pipeline, shadow a DRI rotation, read recent postmortems, ship a small fix.</li>
+                <li>Days 31–60: own a feature end to end with a design doc; get onto the on-call rotation.</li>
+                <li>Days 61–90: find one metric to move (e.g., merge rate for one ecosystem) and move it.</li>
+              </ul>
+            </div></details>
+          <details><summary><span>Where else could this kind of automation apply?</span><span class="lvl">beyond the role</span></summary>
+            <div class="ans">
+              <p>Certificate rotation, deprecated API migrations, compliance config drift, secret rotation. Same pattern: detect, fix in a sandbox, prove it with checks, deliver as a reviewable PR, measure trust.</p>
+              <p>Caveat: each needs its own checks; "tests pass" means less for config than for code.</p>
+            </div></details>
+          <details><summary><span>Do you have questions for us?</span><span class="lvl">always</span></summary>
+            <div class="ans">
+              <ul>
+                <li>"How do you measure whether a remediation PR was good: merge rate, time to merge, regressions? Which is hardest to move right now?"</li>
+                <li>"Where are agents already writing fixes today, and what keeps the team from trusting them with more?"</li>
+                <li>"For the initiative's KPIs, what's the split between work this team drives centrally and work that depends on product teams merging your PRs?"</li>
+              </ul>
+            </div></details>
+        </div>
+        <div class="quiz" data-quiz="questions"></div>
+      </section>
+
+      <!-- 8 -->
+      <section id="words">
+        <div class="sec-head">
+          <span class="eyebrow">Section 8</span>
+          <h2>Say this, not that</h2>
+          <p>Small wording slips invite hard follow-ups, or fail a background check. These are the ones to watch.</p>
+        </div>
+        <div class="pairs">
+          <div class="pair"><div class="no">"I'm an AI Engineer at City University."</div><div class="yes">"I'm a student worker at City University, focused on AI development and software engineering."</div></div>
+          <div class="pair"><div class="no">"I've used Dependabot a lot."</div><div class="yes">"I know how Dependabot works; I haven't run it in production."</div></div>
+          <div class="pair"><div class="no">"I evaluate my agents rigorously."</div><div class="yes">"I tracked experiments in MLflow. For agents, here's the eval I'd build."</div></div>
+          <div class="pair"><div class="no">"I'm a security expert."</div><div class="yes">"I've done threat-modeling research on agents and access-control testing in production."</div></div>
+          <div class="pair"><div class="no">"Root cause in 1 minute to 10 seconds."</div><div class="yes">"Finding the likely change went from hours in some cases to under 10 minutes."</div></div>
+          <div class="pair"><div class="no">"I know C#."</div><div class="yes">"My production work is Java and Spring, which maps closely to C#."</div></div>
+          <div class="pair"><div class="no">"We should open PRs for everything."</div><div class="yes">"I'd optimize for merged fixes, not PR count."</div></div>
+          <div class="pair"><div class="no">"The Secure Foundation Initiative is actually called…"</div><div class="yes">"How does this team's work show up in the initiative's KPIs?"</div></div>
+        </div>
+        <div class="quiz" data-quiz="words"></div>
+      </section>
+
+      <!-- 9 -->
+      <section id="cheat">
+        <div class="sec-head">
+          <span class="eyebrow">Section 9</span>
+          <h2>Cheat sheet</h2>
+          <p>The formulas, frameworks and numbers to review the morning of the interview.</p>
+        </div>
+        <div class="formulas">
+          <div class="f"><div class="fname">STAR<small>every behavioral answer</small></div><div class="fmath">Situation (1 line) → Task (1 line) → Action (most of the time, say "I") → Result (a number) → what you learned</div></div>
+          <div class="f"><div class="fname">Design answer skeleton</div><div class="fmath">Clarify scope → users &amp; scale → components → data flow → failure modes &amp; security → metrics → trade-offs</div></div>
+          <div class="f"><div class="fname">Merge rate</div><div class="fmath">merged PRs ÷ opened PRs</div></div>
+          <div class="f"><div class="fname">Effective fix rate<small>the simulator's lesson</small></div><div class="fmath">coverage × merge rate. 0.8 × 0.2 = 0.16 &lt; 0.4 × 0.6 = 0.24</div></div>
+          <div class="f"><div class="fname">MTTR</div><div class="fmath">sum of (fixed time − found time) ÷ number fixed, reported per severity</div></div>
+          <div class="f"><div class="fname">Priority (rule of thumb)</div><div class="fmath">KEV first; then severity (CVSS) × likelihood (EPSS) × exposure × reachability</div></div>
+          <div class="f"><div class="fname">CVSS bands</div><div class="fmath">Low 0.1–3.9 · Medium 4.0–6.9 · High 7.0–8.9 · Critical 9.0–10.0</div></div>
+          <div class="f"><div class="fname">STRIDE</div><div class="fmath">Spoofing · Tampering · Repudiation · Information disclosure · Denial of service · Elevation of privilege</div></div>
+          <div class="f"><div class="fname">Agent eval</div><div class="fmath">offline: fix rate, false-fix rate on known cases · online: merge rate, edits before merge, reverts</div></div>
+          <div class="f"><div class="fname">Incident order</div><div class="fmath">detect → triage → mitigate → communicate → root cause → prevent</div></div>
+          <div class="f"><div class="fname">Your numbers</div><div class="fmath">hours → &lt;10 min · ~20% → ~5% duplication · 98%+ across 15 apps / 500 users · −50% ingestion · −80% response time · 40 of 43 placed · $72K / 40% cost cut · 30+ shipped projects</div></div>
+        </div>
+        <div class="quiz" data-quiz="cheat"></div>
+      </section>
+
+      <!-- 10 -->
+      <section id="sources">
+        <div class="sec-head">
+          <span class="eyebrow">Section 10</span>
+          <h2>Know the team &amp; sources</h2>
+          <p>Where each idea on this page comes from, so you can name a source if asked.</p>
+        </div>
+        <div class="refs">
+          <div class="ref"><b>The job post (Microsoft, 2026)</b><span>Team mission, responsibilities, preferred skills, IC3 band, cloud background check. Saved in <span class="mono">jobs/microsoft-swe2-1es-remediation.md</span>.</span></div>
+          <div class="ref"><b>Edgar Ruiz Silva</b><span>Hiring manager. LinkedIn headline mentions developer platforms and AI-driven security automation.</span></div>
+          <div class="ref"><b>GitHub Dependabot docs</b><span>Alerts, security updates, version updates, grouped updates. GitHub acquired Dependabot in 2019.</span></div>
+          <div class="ref"><b>Microsoft Secure Future Initiative</b><span>Company security program announced in 2023; its published pillars include protecting engineering systems and accelerating response and remediation.</span></div>
+          <div class="ref"><b>Kohnfelder &amp; Garg, Microsoft (1999)</b><span>Origin of STRIDE.</span></div>
+          <div class="ref"><b>OWASP GenAI Security Project</b><span>Top 10 for LLM Applications (prompt injection is #1) and the Agentic Security Initiative your CISSE talk used.</span></div>
+          <div class="ref"><b>FIRST</b><span>Maintains CVSS and EPSS.</span></div>
+          <div class="ref"><b>CISA</b><span>Maintains the Known Exploited Vulnerabilities (KEV) catalog.</span></div>
+          <div class="ref"><b>OpenSSF</b><span>Maintains SLSA (build provenance).</span></div>
+          <div class="ref"><b>Your work</b><span>Ngo &amp; Chung, CISSE 2025 (ADK threat model); Ngo &amp; Chung, UKC 2024 (DevSecOps + RAG course); Ngo et al. 2020 (serverless security); "Simple and Better Pull Requests," dev.to 2022.</span></div>
+        </div>
+        <p class="note">Everything about Microsoft's internal tools (IcM, the loop format, the "AA" interviewer, which repos this team covers) is commonly reported, not confirmed. Check outside sources before quoting them, and ask Lance Cho or the recruiter about the interview format. The SFI pillar wording is from memory; check Microsoft's SFI page before quoting it.</p>
+        <div class="quiz" data-quiz="sources"></div>
+      </section>
+
+      <!-- 11 -->
+      <section id="drill">
+        <div class="sec-head">
+          <span class="eyebrow">Section 11</span>
+          <h2>Flashcard drill</h2>
+          <p>Say the plain meaning out loud before you reveal it. Cards come from the glossary, filtered by the same topic chips.</p>
+        </div>
+        <div class="card-q" id="card">
+          <span class="eyebrow" id="cardCat"></span>
+          <div class="front" id="cardFront"></div>
+          <div class="back" id="cardBack" hidden></div>
+          <div class="card-actions">
+            <button class="btn" type="button" id="reveal">Reveal</button>
+            <button class="btn ghost" type="button" id="gotIt" hidden>I knew it</button>
+            <button class="btn ghost" type="button" id="next">Next card</button>
+          </div>
+          <span class="score" id="score"></span>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section id="exam-sec">
+        <div class="sec-head">
+          <span class="eyebrow">Section 12</span>
+          <h2>Final exam</h2>
+          <p>Fifteen questions drawn at random from every mini quiz on this page. Aim for 12 or more before the loop. Hit "New exam" for a fresh draw.</p>
+        </div>
+        <div class="quiz" id="exam"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  // ---------- Feel the problem: toy backlog model (illustrative numbers only) ----------
+  var cov = document.getElementById("cov"), mrg = document.getElementById("mrg"), nw = document.getElementById("nw"), man = document.getElementById("man");
+  var NS = "http://www.w3.org/2000/svg";
+  function el(svg, tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    svg.appendChild(e); return e;
+  }
+  function path(pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" "); }
+  function run(c, m, n, h) {
+    var open = 2000, series = [open], fixed = 0, ignored = 0, opened = 0;
+    for (var w = 1; w <= 26; w++) {
+      open += n;
+      var prs = open * c, auto = prs * m;
+      opened += prs; ignored += prs - auto; fixed += auto; open -= auto;
+      var hand = Math.min(open, h); fixed += hand; open -= hand;
+      series.push(open);
+    }
+    return { open: open, fixed: fixed, ignored: ignored, opened: opened, series: series };
+  }
+  function fmtN(x) { return Math.round(x).toLocaleString("en-US"); }
+  function pct(x) { return Math.round(x * 100) + "%"; }
+  function render() {
+    var c = +cov.value, m = +mrg.value, n = +nw.value, h = +man.value;
+    document.getElementById("covOut").textContent = pct(c);
+    document.getElementById("mrgOut").textContent = pct(m);
+    document.getElementById("nwOut").textContent = n;
+    document.getElementById("manOut").textContent = h;
+    var a = run(c, m, n, h), base = run(0, 0, n, h);
+    var maxOpen = Math.max(a.open, base.open, 2000) * 1.05;
+    var maxFix = Math.max(a.fixed, a.ignored, 1) * 1.05;
+    document.getElementById("b1").style.width = (a.open / maxOpen * 100) + "%";
+    document.getElementById("b2").style.width = (a.fixed / maxFix * 100) + "%";
+    document.getElementById("b3").style.width = (a.ignored / maxFix * 100) + "%";
+    document.getElementById("v1").textContent = fmtN(a.open);
+    document.getElementById("v2").textContent = fmtN(a.fixed);
+    document.getElementById("v3").textContent = fmtN(a.ignored);
+    var eff = c * m, msg;
+    if (c === 0) msg = "No automation: with " + n + " new findings a week and only " + h + " manual fixes, the pile grows every single week, to " + fmtN(a.open) + " by week 26.";
+    else if (m < 0.35) msg = "Lots of PRs, few merges. The bot opened about " + fmtN(a.opened) + " PRs and teams ignored " + fmtN(a.ignored) + " of them. Effective fix rate = coverage × merge = " + pct(eff) + " of open findings per week. Teams learn to mute bots like this.";
+    else msg = "Effective fix rate = " + pct(c) + " × " + pct(m) + " = " + pct(eff) + " of open findings per week, with " + fmtN(a.ignored) + " ignored PRs. Raising merge rate (quality) helps as much as raising coverage, and costs reviewers far less.";
+    document.getElementById("readout").textContent = msg;
+    // chart
+    var svg = document.getElementById("backlog"); while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var L = 56, T = 14, W = 560, H = 180, ymax = Math.max(Math.max.apply(null, base.series), Math.max.apply(null, a.series)) * 1.08;
+    function X(w) { return L + w / 26 * W; } function Y(v) { return T + H - v / ymax * H; }
+    el(svg, "line", { x1: L, y1: T + H, x2: L + W, y2: T + H, "class": "ax" });
+    el(svg, "line", { x1: L, y1: T, x2: L, y2: T + H, "class": "ax" });
+    [0, 0.5, 1].forEach(function (f) { var v = ymax * f; el(svg, "line", { x1: L, x2: L + W, y1: Y(v), y2: Y(v), "class": "grid" }); el(svg, "text", { x: L - 6, y: Y(v) + 4, "class": "tk", "text-anchor": "end" }, fmtN(v)); });
+    [0, 5, 10, 15, 20, 26].forEach(function (w) { el(svg, "text", { x: X(w), y: T + H + 16, "class": "tk", "text-anchor": "middle" }, w); });
+    el(svg, "text", { x: L + W / 2, y: T + H + 34, "class": "tk", "text-anchor": "middle" }, "week");
+    el(svg, "path", { d: path(base.series.map(function (v, i) { return [X(i), Y(v)]; })), "class": "line-mut" });
+    el(svg, "path", { d: path(a.series.map(function (v, i) { return [X(i), Y(v)]; })), "class": "line-r" });
+  }
+  [cov, mrg, nw, man].forEach(function (x) { x.addEventListener("input", render); });
+  document.querySelectorAll(".presets .chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = b.dataset.p.split(","); cov.value = p[0]; mrg.value = p[1]; man.value = p[2]; nw.value = 300; render();
+    });
+  });
+  render();
+
+  // ---------- Priority toy bars ----------
+  (function () {
+    var box = document.getElementById("prioBars"); if (!box) return;
+    [["CVSS 9.8, unreachable, internal", 20, "mut", "lower"], ["CVSS 7.5, on KEV, internet-facing", 95, "loss", "fix first"], ["CVSS 5.3, high EPSS, internet-facing", 60, "r", "next"], ["CVSS 9.1, low EPSS, reachable", 55, "o", "next"]].forEach(function (r) {
+      var d = document.createElement("div"); d.className = "hrow";
+      d.innerHTML = '<span class="hlab">' + r[0] + '</span><div class="htrack"><i class="hfill ' + r[2] + '" style="width:' + r[1] + '%"></i></div><span class="hval">' + r[3] + '</span>';
+      box.appendChild(d);
+    });
+    var n = document.createElement("p"); n.className = "hnote"; n.textContent = "Toy ranking for illustration: bar length = real-world urgency, not CVSS."; box.appendChild(n);
+  })();
+
+  // ---------- Glossary search + topic filter ----------
+  var terms = Array.prototype.slice.call(document.querySelectorAll(".term"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".group"));
+  var q = document.getElementById("q"), cat = "all";
+  var catNames = { deps: "Dependencies", sec: "Security", agents: "AI agents", ops: "Operations", ms: "Microsoft & the loop" };
+  terms.forEach(function (t) { t.dataset.text = t.textContent.toLowerCase(); });
+  function filter() {
+    var s = q.value.trim().toLowerCase(), n = 0;
+    terms.forEach(function (t) {
+      var show = (cat === "all" || t.dataset.cat === cat) && (!s || t.dataset.text.indexOf(s) !== -1);
+      t.hidden = !show; if (show) n++;
+    });
+    groups.forEach(function (g) { g.hidden = !g.querySelector(".term:not([hidden])"); });
+    document.getElementById("count").textContent = n + " of " + terms.length + " terms";
+    document.getElementById("nohits").hidden = n > 0;
+  }
+  q.addEventListener("input", filter);
+  document.querySelectorAll(".cats .chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      cat = b.dataset.cat;
+      document.querySelectorAll(".cats .chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      filter(); deal();
+    });
+  });
+  filter();
+
+  // ---------- Q&A open/close ----------
+  document.getElementById("openAll").addEventListener("click", function () { document.querySelectorAll(".qa details").forEach(function (d) { d.open = true; }); });
+  document.getElementById("closeAll").addEventListener("click", function () { document.querySelectorAll(".qa details").forEach(function (d) { d.open = false; }); });
+
+  // ---------- Flashcards ----------
+  var known = 0, seen = 0, current = null, last = null;
+  var front = document.getElementById("cardFront"), back = document.getElementById("cardBack");
+  var reveal = document.getElementById("reveal"), gotIt = document.getElementById("gotIt");
+  function pool() { return terms.filter(function (t) { return cat === "all" || t.dataset.cat === cat; }); }
+  function deal() {
+    var p = pool(); if (!p.length) return;
+    do { current = p[Math.floor(Math.random() * p.length)]; } while (p.length > 1 && current === last);
+    last = current;
+    var h = current.querySelector("h4").cloneNode(true);
+    var aka = h.querySelector(".aka"); if (aka) aka.remove();
+    front.textContent = h.textContent.trim();
+    document.getElementById("cardCat").textContent = catNames[current.dataset.cat];
+    back.innerHTML = "";
+    back.appendChild(current.querySelector(".plain").cloneNode(true));
+    current.querySelectorAll(".facets dt").forEach(function (dt) {
+      if (dt.textContent === "Your angle") {
+        var pp = document.createElement("p");
+        pp.innerHTML = "<strong>Your angle:</strong> " + dt.nextElementSibling.innerHTML;
+        back.appendChild(pp);
+      }
+    });
+    back.hidden = true; reveal.hidden = false; gotIt.hidden = true;
+  }
+  reveal.addEventListener("click", function () { back.hidden = false; reveal.hidden = true; gotIt.hidden = false; seen++; score(); });
+  gotIt.addEventListener("click", function () { known++; score(); deal(); });
+  document.getElementById("next").addEventListener("click", deal);
+  function score() { document.getElementById("score").textContent = seen ? ("Knew " + known + " of " + seen + " revealed") : ""; }
+  deal();
+})();
+</script>
+<script>
+(function () {
+  // ---------- Mini-quiz bank: a = index of the right option (options are shuffled on screen) ----------
+  var Q = {
+    pitch: [
+      { q: "What should the first sentence of your pitch establish?", o: ["Your degrees", "That you build tooling other engineering teams depend on", "Your volleyball coaching", "Your salary expectations"], a: 1, w: "Lead with the identity that matches 1ES: engineering systems." },
+      { q: "Which eBay result belongs in your one-minute pitch?", o: ["Root cause from 1 minute to 10 seconds", "Finding the likely change went from hours to under 10 minutes", "Revenue up 50%", "Cut eBay's costs by $72,000"], a: 1, w: "That's the confirmed figure. The '1 minute to 10 seconds' version is wrong; never use it." },
+      { q: "Which project best connects you to the security side of this team?", o: ["The KPI dashboard", "The CISSE 2025 threat model of Google ADK agents", "The fund-transfer prototype", "The ERPNext rollout"], a: 1, w: "It's agent security research, exactly the team's worry about agents and exploits." },
+      { q: "Your 'why this team' line should connect…", o: ["Pay and location", "Engineering systems, security and agents", "Your MBA and finance background", "Any job at Microsoft"], a: 1, w: "Those are the three themes of the job post and of your background." }
+    ],
+    ideas: [
+      { q: "According to the job post, why are security findings increasing?", o: ["Engineers write worse code", "Agents make exploiting vulnerabilities easier", "Dependabot is noisier", "Microsoft hired more testers"], a: 1, w: "The post says agents make exploiting vulnerabilities easier than ever." },
+      { q: "When does a remediation PR actually reduce risk?", o: ["When it is opened", "When it is merged and deployed", "When CI starts", "When the finding is assigned"], a: 1, w: "An unmerged PR fixes nothing." },
+      { q: "Which preferred skill is your biggest gap?", o: ["RDBMS / NoSQL", "Evaluating agents' effectiveness", "Coding in Java or Python", "Building agents"], a: 1, w: "You've built agents but haven't run formal evaluations." },
+      { q: "How does a central team like 1ES get security fixes into thousands of repos?", o: ["It edits every repo itself", "Policies, KPIs and automated PRs, adopted by many teams", "It waits for teams to notice", "It forces auto-merge everywhere"], a: 1, w: "The post: remediations and policies built with teams that define KPIs." },
+      { q: "Which eBay story is your best evidence of cross-team influence?", o: ["The Elasticsearch cluster API", "Using change data to get teams to follow site-impacting change guidelines", "Maven builds", "Interview panels"], a: 1, w: "Data-driven influence across teams, the same skill policy work needs." }
+    ],
+    feel: [
+      { q: "Coverage 80% with 20% merge vs coverage 40% with 60% merge. Which fixes more per week?", o: ["80% / 20% (0.16)", "40% / 60% (0.24)", "They're equal", "Neither fixes anything"], a: 1, w: "Effective rate = coverage × merge. Quality beats volume here, and with far fewer ignored PRs." },
+      { q: "What does an 'ignored PR' cost in the simulator's story?", o: ["Nothing", "Reviewer attention, and over time, trust in the bot", "Only CI minutes", "Money from customers"], a: 1, w: "Ignored PRs train teams to mute the bot." },
+      { q: "With no automation, 300 new findings and 50 manual fixes a week, the backlog…", o: ["shrinks", "stays flat", "grows by about 250 a week", "drops to zero"], a: 2, w: "300 in, 50 out: it grows every week." },
+      { q: "Are the simulator's numbers Microsoft data?", o: ["Yes, from the job post", "No, they are illustrative toy numbers", "Yes, from Dependabot", "From your eBay work"], a: 1, w: "Don't quote them as real figures." }
+    ],
+    dependabot: [
+      { q: "Dependabot security updates bump a vulnerable package to…", o: ["the newest major version", "the minimum version that fixes the vulnerability", "a random version", "nothing; they only alert"], a: 1, w: "Smallest safe change means the PR is less likely to break things." },
+      { q: "Where are Dependabot version updates configured?", o: [".github/dependabot.yml", "package.json only", "A Jira ticket", "Azure portal"], a: 0, w: "A YAML file in the repo sets ecosystems and schedules." },
+      { q: "What do grouped updates do?", o: ["Merge PRs automatically", "Bundle several bumps into one PR to reduce noise", "Group repos by owner", "Disable alerts"], a: 1, w: "Fewer, larger PRs: less review noise." },
+      { q: "What database do Dependabot alerts check against?", o: ["The GitHub Advisory Database", "Stack Overflow", "Your MLflow runs", "The npm download counts"], a: 0, w: "Advisories (GHSA, CVE) matched against your dependencies." }
+    ],
+    semver: [
+      { q: "2.3.1 → 3.0.0 is a…", o: ["patch bump", "minor bump", "major bump that may break your code", "security update by definition"], a: 2, w: "Major = breaking changes allowed." },
+      { q: "A transitive dependency is…", o: ["one you listed yourself", "a dependency of your dependency", "a dev-only tool", "a deprecated package"], a: 1, w: "You ship it without choosing it; many vulnerabilities live there." },
+      { q: "What does a lockfile do?", o: ["Locks the repo from edits", "Pins exact versions (often with hashes) so builds are repeatable", "Encrypts secrets", "Stops Dependabot"], a: 1, w: "And its hashes double as integrity checks." },
+      { q: "Which of your stories bridges to 'safer upgrades'?", o: ["Shared libraries cutting duplication ~20% → ~5%", "The DJ residency", "The MBA case competition", "The KPI dashboard"], a: 0, w: "Shared code means one upgrade instead of many." }
+    ],
+    prio: [
+      { q: "CVSS measures…", o: ["How likely an exploit is", "How severe a vulnerability would be if exploited", "How old the CVE is", "How many repos are affected"], a: 1, w: "Severity, 0 to 10." },
+      { q: "EPSS estimates…", o: ["Severity", "Probability of exploitation in the next 30 days", "Fix difficulty", "Cost"], a: 1, w: "Likelihood, 0 to 1." },
+      { q: "A vulnerability is on CISA's KEV list. What does that mean?", o: ["It's theoretical", "Attackers are known to be exploiting it; fix it first", "It's been fixed", "It only affects Linux"], a: 1, w: "KEV jumps the queue." },
+      { q: "A CVSS 9.0 score falls in which band?", o: ["High", "Critical", "Medium", "Low"], a: 1, w: "Critical is 9.0 to 10.0." }
+    ],
+    stride: [
+      { q: "Who created STRIDE?", o: ["OWASP", "Microsoft", "Google", "CISA"], a: 1, w: "Kohnfelder and Garg at Microsoft, 1999. Your interviewers will know it." },
+      { q: "Prompt injection that makes an agent act beyond its task maps best to…", o: ["Repudiation", "Elevation of privilege", "Denial of service", "Spoofing"], a: 1, w: "The agent gains powers it shouldn't use." },
+      { q: "A bot that floods teams with PRs and eats CI capacity is closest to…", o: ["Denial of service", "Tampering", "Information disclosure", "Spoofing"], a: 0, w: "Mitigate with rate limits and grouping." },
+      { q: "No audit log of what the agent did is a…", o: ["Repudiation risk", "Tampering risk", "Spoofing risk", "Non-issue"], a: 0, w: "You can't prove or disprove what happened." }
+    ],
+    iso: [
+      { q: "Best isolation for each agent run?", o: ["Run on a shared build server with all secrets", "A fresh container with no secrets and limited network", "The developer's laptop", "Production"], a: 1, w: "Walls around the sandbox, nothing valuable inside." },
+      { q: "Least privilege for a remediation bot means…", o: ["Admin on every repo", "Open PRs on one repo with a short-lived token; no merge rights", "Read-only on nothing", "Merge rights to save time"], a: 1, w: "Only what the task needs." },
+      { q: "Which is an integrity check?", o: ["Hashes in the lockfile", "A longer timeout", "A bigger VM", "More logging"], a: 0, w: "Detects a package that changed unexpectedly." },
+      { q: "How should you describe your security background in this area?", o: ["Expert in certificates", "Adjacent: access-control testing, auth layers, agent threat modeling", "None at all", "Cryptographer"], a: 1, w: "Accurate and still strong." }
+    ],
+    evals: [
+      { q: "What should gate an agent's PR before a human sees it?", o: ["The model's confidence", "Build, tests and a re-scan showing the finding is gone", "PR length", "Time of day"], a: 1, w: "Deterministic checks, not vibes." },
+      { q: "A good offline eval set for a remediation agent is…", o: ["Random GitHub repos", "Past vulnerabilities with known good fixes", "Chat transcripts", "Your resume"], a: 1, w: "An answer key you can compare against." },
+      { q: "Which online metric best shows that teams trust the agent?", o: ["Tokens used", "Merge rate (and low reverts)", "Number of agents", "Lines changed"], a: 1, w: "Trust shows up as merges that stick." },
+      { q: "Honest description of your eval experience?", o: ["Extensive agent evals", "MLflow experiment tracking; no formal agent evals yet", "None with any tool", "Built Microsoft's eval system"], a: 1, w: "Then explain how you'd build one." }
+    ],
+    dri: [
+      { q: "As DRI, what comes first?", o: ["Root cause", "Mitigate and restore service", "Write the postmortem", "Assign blame"], a: 1, w: "Stop the bleeding first." },
+      { q: "Which monitoring did you use on call at eBay?", o: ["Slack alerts and Grafana, plus Log4j logs", "Datadog only", "None", "IcM"], a: 0, w: "Stick to what's on your resume." },
+      { q: "Why did Control Center help on-call engineers?", o: ["It auto-fixed bugs", "It surfaced recent changes fast, so they knew what to roll back", "It paged fewer people", "It replaced Grafana"], a: 1, w: "Rollback is the fastest mitigation." },
+      { q: "What's missing from your on-call story?", o: ["Nothing", "One specific incident with timeline and outcome", "Your title", "The team size"], a: 1, w: "Prepare it before the loop." }
+    ],
+    prq: [
+      { q: "Which is NOT a trait of a high-quality remediation PR?", o: ["Small and focused", "Explains the CVE and change", "Bundles unrelated refactors", "Passes CI before review"], a: 2, w: "Unrelated changes make review and rollback harder." },
+      { q: "What should a bot do when a team closes its PR on purpose?", o: ["Reopen it daily", "Respect it and not reopen without new information", "Escalate to their VP", "Force-merge"], a: 1, w: "Respecting teams is how a bot keeps their trust." },
+      { q: "Which of your writing pieces fits here?", o: ["\"Simple and Better Pull Requests\" (dev.to, 2022)", "\"Essential Gems for Rails\"", "\"Sell data, lose trust\"", "None"], a: 0, w: "Mention it." }
+    ],
+    glossary: [
+      { q: "SBOM stands for…", o: ["Software Bill of Materials", "Secure Build Operations Manager", "System Baseline Of Metrics", "Signed Binary Object Map"], a: 0, w: "The build's ingredient list." },
+      { q: "SLSA is pronounced…", o: ["\"salsa\"", "\"slay-sa\"", "\"S-L-S-A\" only", "\"sliss\""], a: 0, w: "Supply-chain Levels for Software Artifacts." },
+      { q: "SCA tools scan…", o: ["your dependencies for known vulnerabilities", "your own code logic", "running apps", "network traffic"], a: 0, w: "SAST scans your code; DAST attacks a running app." },
+      { q: "Idempotency matters for a remediation job because…", o: ["it makes jobs faster", "a retry must not open a duplicate PR", "it encrypts data", "it's required by Dependabot"], a: 1, w: "Same operation twice = same result as once." },
+      { q: "DRI stands for…", o: ["Designated Responsible Individual", "Dependency Risk Index", "Developer Release Integration", "Daily Remediation Item"], a: 0, w: "The on-call owner." }
+    ],
+    stories: [
+      { q: "Best story for 'Tell me about a time you influenced other teams'?", o: ["A · Control Center change guidelines", "G · apprenticeship", "F · Okta", "B · shared libraries"], a: 0, w: "Data-backed influence across teams." },
+      { q: "Okta testing at CloudEagle covered…", o: ["5 apps, 50 users", "15 apps, 500 users, 98%+ accuracy", "500 apps", "1 app"], a: 1, w: "Know it cold." },
+      { q: "Which story still needs a specific incident before the loop?", o: ["C · eBay on-call", "F · Okta", "G · apprenticeship", "B · shared libraries"], a: 0, w: "It's the most likely DRI question." },
+      { q: "Worldwide American's result?", o: ["Response time −80%", "Duplication −15%", "98% accuracy", "40 of 43"], a: 0, w: "Async processing and caching." },
+      { q: "How many veterans moved on to AWS teams?", o: ["43 of 43", "40 of 43", "30 of 43", "93"], a: 1, w: "93%. Cost down 40% ($72,000 over two years)." },
+      { q: "Should you reuse the same story twice in one interview?", o: ["Yes, it's your best one", "No, use the backup column", "Only for the AA", "Always"], a: 1, w: "Show range." }
+    ],
+    questions: [
+      { q: "'Have you used Dependabot?' Best answer?", o: ["Yes, extensively", "Not in production; here's how it works and what's hard at scale", "No", "Change the subject"], a: 1, w: "Honest, then show understanding." },
+      { q: "In the design question, what should you optimize for?", o: ["PRs opened", "Merged fixes (merge rate)", "Lines of code", "Number of agents"], a: 1, w: "The real product is merged fixes." },
+      { q: "10,000 findings: what key insight do you say first?", o: ["Hire more people", "Many findings share one package fix; find those first", "Sort by date", "Fix lowest severity first"], a: 1, w: "Turns 10,000 findings into a few hundred fixes." },
+      { q: "'Student Worker' title: best framing?", o: ["Call yourself AI Engineer", "Own the title; describe the engineering work and point to eBay for production", "Hide the role", "Say it's a volunteer role"], a: 1, w: "It must match the background check." },
+      { q: "No C#: what do you say?", o: ["\"I know C#\"", "\"My production work is Java/Spring, which maps closely to C#\"", "\"C# is outdated\"", "Nothing"], a: 1, w: "Java is listed as accepted anyway." }
+    ],
+    words: [
+      { q: "Which phrasing is correct?", o: ["\"I'm an AI Engineer at CityU\"", "\"I'm a student worker at CityU, focused on AI development\"", "\"I'm CityU's head of AI\"", "\"I'm faculty\""], a: 1, w: "Confirmed title." },
+      { q: "Which phrasing is correct about the eBay metric?", o: ["\"1 minute to 10 seconds\"", "\"Hours in some cases to under 10 minutes\"", "\"Instant\"", "\"10x faster\""], a: 1, w: "The confirmed number." },
+      { q: "Which phrasing is correct about your security background?", o: ["\"Security expert\"", "\"Threat-modeling research on agents and access-control testing in production\"", "\"No security background\"", "\"Pen tester\""], a: 1, w: "Specific beats inflated." },
+      { q: "The job post says 'Secure Foundation Initiative.' You should…", o: ["Correct them", "Ask how the team's work shows up in the initiative's KPIs", "Ignore security", "Say SFI is wrong"], a: 1, w: "Ask, don't correct." }
+    ],
+    cheat: [
+      { q: "STAR stands for…", o: ["Situation, Task, Action, Result", "Start, Test, Assess, Review", "Scope, Time, Agents, Risk", "Story, Talk, Ask, Repeat"], a: 0, w: "End with a number." },
+      { q: "In STAR, where should most of your time go?", o: ["Situation", "Action, using \"I\"", "Result", "Small talk"], a: 1, w: "Interviewers are scoring what you did." },
+      { q: "Effective fix rate = …", o: ["coverage + merge rate", "coverage × merge rate", "PRs opened", "new findings ÷ manual fixes"], a: 1, w: "0.4 × 0.6 = 0.24." },
+      { q: "MTTR should be reported…", o: ["as one number for everything", "per severity", "only for lows", "never"], a: 1, w: "A critical and a low have different targets." }
+    ],
+    sources: [
+      { q: "Which company acquired Dependabot in 2019?", o: ["Microsoft directly", "GitHub", "Google", "Snyk"], a: 1, w: "GitHub (itself owned by Microsoft)." },
+      { q: "Who maintains CVSS and EPSS?", o: ["FIRST", "CISA", "OWASP", "NIST only"], a: 0, w: "FIRST maintains both." },
+      { q: "Who maintains the KEV catalog?", o: ["CISA", "GitHub", "OWASP", "Microsoft"], a: 0, w: "US Cybersecurity and Infrastructure Security Agency." },
+      { q: "What is #1 on the OWASP Top 10 for LLM Applications?", o: ["Prompt injection", "SQL injection", "Weak passwords", "Overfitting"], a: 0, w: "And it's the main agent threat to lead with." },
+      { q: "Which facts on this page should you check before quoting?", o: ["Your own numbers", "Microsoft-internal details (IcM, loop format, AA) and the SFI pillar wording", "STRIDE letters", "CVSS bands"], a: 1, w: "They're commonly reported, not confirmed." }
+    ]
+  };
+
+  var total = 0, right = 0, answered = 0;
+  Object.keys(Q).forEach(function (k) { total += Q[k].length; });
+  function tally() {
+    var t = document.getElementById("quizTally");
+    if (t) t.textContent = answered ? right + " / " + answered + " right · " + total + " questions on this page" : total + " questions on this page";
+  }
+
+  function renderQuiz(box, items, title, isExam) {
+    box.innerHTML = "";
+    var head = document.createElement("div"); head.className = "quiz-head";
+    head.innerHTML = '<span class="eyebrow">' + title + '</span><span class="quiz-score"></span>';
+    box.appendChild(head);
+    var got = 0, done = 0, scoreEl = head.querySelector(".quiz-score");
+    items.forEach(function (it, n) {
+      var card = document.createElement("div"); card.className = "qz";
+      var p = document.createElement("p"); p.className = "qz-q";
+      p.textContent = (items.length > 1 ? (n + 1) + ". " : "") + it.q; card.appendChild(p);
+      var opts = document.createElement("div"); opts.className = "qz-opts"; card.appendChild(opts);
+      var why = document.createElement("p"); why.className = "qz-why"; why.hidden = true; card.appendChild(why);
+      var order = it.o.map(function (_, i) { return i; });
+      for (var s = order.length - 1; s > 0; s--) { var r = Math.floor(Math.random() * (s + 1)), tmp = order[s]; order[s] = order[r]; order[r] = tmp; }
+      order.forEach(function (i) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "qz-opt"; b.textContent = it.o[i]; b.dataset.i = i;
+        b.addEventListener("click", function () {
+          if (card.dataset.done) return;
+          card.dataset.done = "1"; done++; answered++;
+          var ok = i === it.a; if (ok) { got++; right++; }
+          opts.querySelectorAll("button").forEach(function (x) {
+            var j = +x.dataset.i; x.disabled = true;
+            if (j === it.a) x.classList.add("ok"); else if (j === i) x.classList.add("bad");
+          });
+          why.innerHTML = (ok ? '<b class="g">Right.</b> ' : '<b class="x">Not quite.</b> ') + it.w;
+          why.hidden = false;
+          scoreEl.textContent = got + " / " + done;
+          if (isExam && done === items.length) scoreEl.textContent = "Final: " + got + " / " + items.length + (got === items.length ? " · perfect" : got >= items.length * 0.8 ? " · ready for the loop" : " · review the sections you missed");
+          tally();
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(card);
+    });
+    var again = document.createElement("button"); again.type = "button"; again.className = "chip qz-reset"; again.textContent = isExam ? "New exam" : "Try again";
+    again.addEventListener("click", function () { if (isExam) newExam(); else renderQuiz(box, items, title, false); });
+    box.appendChild(again);
+    if (box._addEnd) box._addEnd();
+  }
+
+  document.querySelectorAll(".quiz[data-quiz]").forEach(function (box) {
+    var items = Q[box.dataset.quiz]; if (!items) return;
+    renderQuiz(box, items, "Mini quiz · " + items.length + " question" + (items.length > 1 ? "s" : ""), false);
+  });
+  function newExam() {
+    var all = [];
+    Object.keys(Q).forEach(function (k) { Q[k].forEach(function (it) { all.push(it); }); });
+    for (var i = all.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = all[i]; all[i] = all[j]; all[j] = t; }
+    renderQuiz(document.getElementById("exam"), all.slice(0, 15), "Final exam · 15 random questions", true);
+  }
+  if (document.getElementById("exam")) newExam();
+  tally();
+})();
+</script>
+<button id="toTop" type="button" aria-label="Back to top">↑ Top</button>
+<script>
+(function () {
+  // ---------- Collapsible cards and quizzes (collapsed by default, state remembered) ----------
+  var KEY = "playbook-1es-open-v1", open = {};
+  try { open = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(open)); } catch (e) {} }
+  function setup(box, id) {
+    box.dataset.fold = id;
+    box._set = function (isOpen, remember) {
+      box.classList.toggle("closed", !isOpen); box.classList.toggle("open", isOpen);
+      if (remember) { if (isOpen) open[id] = 1; else delete open[id]; save(); }
+      if (isOpen && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]).catch(function () {});
+    };
+    box._set(!!open[id], false);
+    // A "− Collapse" button at the end of the card, so you don't have to scroll back up.
+    box._addEnd = function () {
+      if (box.classList.contains("term") || box.querySelector(":scope > .fold-end")) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "fold-end";
+      b.innerHTML = "<b>−</b> Collapse"; b.setAttribute("aria-label", "Collapse this card");
+      b.addEventListener("click", function () {
+        box._set(false, true);
+        var r = box.getBoundingClientRect(); if (r.top < 0) window.scrollBy(0, r.top - 12);
+      });
+      box.appendChild(b);
+    };
+    box._addEnd();
+  }
+  var HEAD = "[data-fold] > .pc-head, [data-fold] > .quiz-head, [data-fold] > h4";
+  document.addEventListener("click", function (ev) {
+    var head = ev.target.closest(HEAD); if (!head || ev.target.closest("button, a")) return;
+    var box = head.parentElement; box._set(box.classList.contains("closed"), true);
+  });
+  document.addEventListener("keydown", function (ev) {
+    var head = ev.target.closest && ev.target.closest(HEAD);
+    if (head && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); var box = head.parentElement; box._set(box.classList.contains("closed"), true); }
+  });
+  document.querySelectorAll(".plain-card").forEach(function (card, i) {
+    var head = card.querySelector(".pc-head"); if (!head) return;
+    head.setAttribute("tabindex", "0"); head.setAttribute("role", "button");
+    setup(card, "card:" + (card.id || i));
+  });
+  var sym = document.getElementById("symbols"); if (sym) setup(sym, "card:symbols");
+  document.querySelectorAll(".term").forEach(function (t, i) {
+    var h4 = t.querySelector("h4"); if (!h4) return;
+    h4.setAttribute("tabindex", "0"); h4.setAttribute("role", "button");
+    setup(t, "term:" + i);
+  });
+  function terms(isOpen) { document.querySelectorAll(".term").forEach(function (t) { if (t._set) t._set(isOpen, true); }); }
+  var et = document.getElementById("expandTerms"), ct = document.getElementById("collapseTerms");
+  if (et) et.addEventListener("click", function () { terms(true); });
+  if (ct) ct.addEventListener("click", function () { terms(false); });
+  document.querySelectorAll(".quiz[data-quiz]").forEach(function (q) {
+    setup(q, "quiz:" + q.dataset.quiz);
+  });
+  document.querySelectorAll("[data-all]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sec = btn.dataset.all, isOpen = btn.dataset.open === "1";
+      document.querySelectorAll("#" + sec + " .plain-card, #" + sec + " .quiz, #" + sec + " .decoder-big").forEach(function (b) { if (b._set) b._set(isOpen, true); });
+    });
+  });
+  // A link to something inside a collapsed card opens it.
+  function reveal() {
+    var t = location.hash && document.getElementById(location.hash.slice(1)); if (!t) return;
+    var box = t.closest(".closed"); if (box && box._set) { box._set(true, true); t.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", reveal); reveal();
+  // Back to top
+  var top = document.getElementById("toTop");
+  window.addEventListener("scroll", function () { top.classList.toggle("show", window.scrollY > 900); }, { passive: true });
+  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+})();
+</script>
+</body>
+</html>

@@ -425,6 +425,7 @@
           </ol>
         </div>
         <p class="note"><b>Why this team, in one line:</b> "Agents are making vulnerabilities easier to exploit, so fixes have to scale like the attacks do. I've built the systems side and studied the agent-security side, and I want to work on both at once."</p>
+        <p class="note"><b>Show, don't tell:</b> your <a href="https://clarkngo.github.io/remediation-agent-demo/" target="_blank" rel="noopener">remediation demo</a> (<a href="https://github.com/clarkngo/remediation-agent-demo" target="_blank" rel="noopener">code</a>) is a small version of this team's job: scan, propose a fix, verify it with gates, open a PR, plus Dependabot and a 14-case eval comparing four local models. Offer the link when evals or Dependabot come up. It's a personal demo, so call it that, not production work.</p>
         <div class="quiz" data-quiz="pitch"></div>
       </section>
 
@@ -452,7 +453,7 @@
             <span class="tag">Agents with guardrails + evaluation</span>
             <h3>An agent with write access is a new attack surface</h3>
             <p>An agent that edits code can be tricked, can overreach, or can write a wrong fix that looks right. You need limits on what it can touch, and a way to measure if its fixes are good.</p>
-            <p class="ev">Preferred qualifications: "building agents and evaluating their effectiveness" and "threat modeling, isolation, integrity checking." Your evidence: ADK multi-agent framework; CISSE 2025 threat model. Your gap: no formal agent evals yet.</p>
+            <p class="ev">Preferred qualifications: "building agents and evaluating their effectiveness" and "threat modeling, isolation, integrity checking." Your evidence: ADK multi-agent framework; CISSE 2025 threat model. Your gap: no production agent evals. Your bridge: a demo eval in your <a href="https://clarkngo.github.io/remediation-agent-demo/" target="_blank" rel="noopener">remediation demo</a> (14 cases, rules plus four local models, verification gates).</p>
           </div>
           <div class="idea">
             <span class="tag">Policy at scale / KPIs</span>
@@ -653,7 +654,7 @@
               <div>Online metrics</div><p>Merge rate, time to merge, reverts within 30 days, human edits needed before merge.</p>
               <div>LLM-as-judge</div><p>Useful for scale, but check it against human labels; it can be fooled.</p>
             </div>
-            <p class="example">Honest framing for you: "I tracked RAG experiments in MLflow, but I haven't run formal agent evals. Here's how I'd build one for this team." Then walk the recipe above. Better still: build the small Dependabot-fixing agent from your audit and measure its CI pass rate before the interview.</p>
+            <p class="example">Honest framing for you: "I haven't run agent evals in production, but I built a small one to learn it: 14 labeled cases with a decoy, rule-based fixes against four local models, and gates for tests and a re-scan. The best model fixed 10 of 13, and the gates caught every bad fix, including a hallucinated <span class="mono">math.eval()</span>." Then walk the recipe above. Link: <a href="https://clarkngo.github.io/remediation-agent-demo/" target="_blank" rel="noopener">remediation demo</a>.</p>
             <p class="takeaway">Deterministic checks gate the PR; merge and revert rates tell you if teams trust it.</p>
             <div class="quiz" data-quiz="evals"></div>
           </article>
@@ -743,7 +744,7 @@
             <article class="term" data-cat="agents"><h4>Agent</h4><p class="plain">An AI model that can take actions with tools (read files, run tests, open PRs), not just chat.</p><dl class="facets"><dt>Your angle</dt><dd>Your Google ADK multi-agent framework with a Supervisor Agent.</dd><dt>If asked</dt><dd class="ask">"An agent is a model plus tools plus a loop; the tools decide how much damage it can do."</dd></dl></article>
             <article class="term" data-cat="agents"><h4>Supervisor agent <span class="aka">orchestrator</span></h4><p class="plain">An agent that splits a task and hands parts to specialist agents.</p><dl class="facets"><dt>Your angle</dt><dd>Yours coordinates retrieval, summarization and reasoning agents.</dd><dt>If asked</dt><dd class="ask">"For remediation I'd split: one agent finds the fix, one runs and reads tests, one writes the PR description."</dd></dl></article>
             <article class="term" data-cat="agents"><h4>MCP</h4><p class="plain">Model Context Protocol: a standard plug for giving models tools and data.</p><dl class="facets"><dt>Your angle</dt><dd>You built a custom MCP implementation.</dd><dt>If asked</dt><dd class="ask">"MCP makes tools reusable across agents, which also means each tool needs its own permission check."</dd></dl></article>
-            <article class="term" data-cat="agents"><h4>Agent evaluation <span class="aka">evals</span></h4><p class="plain">Measuring whether an agent's outputs are correct, safe and useful, on a fixed test set and in production.</p><dl class="facets"><dt>Your angle</dt><dd>Your main gap. Know the recipe in card 6.</dd><dt>If asked</dt><dd class="ask">"I haven't run formal agent evals yet. I'd start with past vulnerabilities with known fixes and measure fix rate and false-fix rate."</dd></dl></article>
+            <article class="term" data-cat="agents"><h4>Agent evaluation <span class="aka">evals</span></h4><p class="plain">Measuring whether an agent's outputs are correct, safe and useful, on a fixed test set and in production.</p><dl class="facets"><dt>Your angle</dt><dd>Demo-level only: your remediation demo eval (14 cases, four local models). No production evals; know the recipe in card 6.</dd><dt>If asked</dt><dd class="ask">"In my demo I measured fix rate and proposal precision on labeled cases with a decoy. For this team I'd use past vulnerabilities with known fixes, then track merge and revert rates online."</dd></dl></article>
             <article class="term" data-cat="agents"><h4>LLM-as-judge</h4><p class="plain">Using one model to grade another model's output.</p><dl class="facets"><dt>Your angle</dt><dd>Shows eval maturity if you name its weakness.</dd><dt>If asked</dt><dd class="ask">"Cheap and scalable, but I'd calibrate it against human labels before trusting it."</dd></dl></article>
             <article class="term" data-cat="agents"><h4>RAG</h4><p class="plain">Look up relevant documents first, then let the model answer from them.</p><dl class="facets"><dt>Your angle</dt><dd>Gemma via Ollama, ChromaDB, FastAPI, MLflow, GitHub Actions to EC2.</dd><dt>If asked</dt><dd class="ask">"For remediation, RAG over changelogs and migration guides helps an agent handle major-version bumps."</dd></dl></article>
             <article class="term" data-cat="agents"><h4>Human in the loop</h4><p class="plain">A person approves before the agent's action takes effect.</p><dl class="facets"><dt>Your angle</dt><dd>Pull-request review is a built-in human in the loop.</dd><dt>If asked</dt><dd class="ask">"The agent proposes; the owning team merges. Over time, high-confidence classes can earn auto-merge."</dd></dl></article>
@@ -898,7 +899,7 @@
           <details><summary><span>How would you use an AI agent for fixes a version bump can't handle, and how would you know it works?</span><span class="lvl">agents + evaluation</span></summary>
             <div class="ans">
               <p>Agent proposes a code change (e.g., adapting to a major-version API change); deterministic checks gate it: build, tests, re-scan. Offline, evaluate on past vulnerabilities with known fixes (fix rate, false-fix rate). Online, track merge rate, human edits before merge, and reverts.</p>
-              <p>Be honest: you haven't run formal agent evals. Then show you know how.</p>
+              <p>Be honest: no production agent evals. Then show your <a href="https://clarkngo.github.io/remediation-agent-demo/" target="_blank" rel="noopener">remediation demo</a>: rules vs. four local models on 14 cases, with gates that rejected every bad fix.</p>
               <p>Say: "I'd never let the model's confidence be the gate. Tests and a re-scan are the gate; the model just has to get past them."</p>
             </div></details>
           <details><summary><span>Threat-model an agent with write access to source repositories.</span><span class="lvl">security depth</span></summary>
@@ -1027,6 +1028,7 @@
           <div class="ref"><b>CISA</b><span>Maintains the Known Exploited Vulnerabilities (KEV) catalog.</span></div>
           <div class="ref"><b>OpenSSF</b><span>Maintains SLSA (build provenance).</span></div>
           <div class="ref"><b>Your work</b><span>Ngo &amp; Chung, CISSE 2025 (ADK threat model); Ngo &amp; Chung, UKC 2024 (DevSecOps + RAG course); Ngo et al. 2020 (serverless security); "Simple and Better Pull Requests," dev.to 2022.</span></div>
+          <div class="ref"><b>Your remediation demo (2026)</b><span>Scan, propose, verify, PR, with Dependabot and a 14-case eval. Project page: <a href="https://clarkngo.github.io/remediation-agent-demo/" target="_blank" rel="noopener">clarkngo.github.io/remediation-agent-demo</a>.</span></div>
         </div>
         <p class="note">Everything about Microsoft's internal tools (IcM, the loop format, the "AA" interviewer, which repos this team covers) is commonly reported, not confirmed. Check outside sources before quoting them, and ask Lance Cho or the recruiter about the interview format. The SFI pillar wording is from memory; check Microsoft's SFI page before quoting it.</p>
         <div class="quiz" data-quiz="sources"></div>
@@ -1259,7 +1261,7 @@
       { q: "What should gate an agent's PR before a human sees it?", o: ["The model's confidence", "Build, tests and a re-scan showing the finding is gone", "PR length", "Time of day"], a: 1, w: "Deterministic checks, not vibes." },
       { q: "A good offline eval set for a remediation agent is…", o: ["Random GitHub repos", "Past vulnerabilities with known good fixes", "Chat transcripts", "Your resume"], a: 1, w: "An answer key you can compare against." },
       { q: "Which online metric best shows that teams trust the agent?", o: ["Tokens used", "Merge rate (and low reverts)", "Number of agents", "Lines changed"], a: 1, w: "Trust shows up as merges that stick." },
-      { q: "Honest description of your eval experience?", o: ["Extensive agent evals", "MLflow experiment tracking; no formal agent evals yet", "None with any tool", "Built Microsoft's eval system"], a: 1, w: "Then explain how you'd build one." }
+      { q: "Honest description of your eval experience?", o: ["Extensive agent evals", "A demo eval (14 cases, four local models) plus MLflow tracking; no production agent evals", "None with any tool", "Built Microsoft's eval system"], a: 1, w: "Demo-level, and say so. Then explain how you'd scale it." }
     ],
     dri: [
       { q: "As DRI, what comes first?", o: ["Root cause", "Mitigate and restore service", "Write the postmortem", "Assign blame"], a: 1, w: "Stop the bleeding first." },

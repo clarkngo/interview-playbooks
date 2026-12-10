@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview Playbook: SWE II, App Service Environment</title>
+<style>
+  :root { --ink:#1b2430; --muted:#5b6673; --line:#d9dee4; --card:#fff; --paper:#f4f6f8; --link:#0b63c5; --prep:#9a6700; --tint:#eef3f9; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e6edf3; --muted:#9aa6b2; --line:#2b3540; --card:#151c24; --paper:#0e141b; --link:#7cb7ff; --prep:#e0b44c; --tint:#1a2430; } }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: var(--paper); color: var(--ink); }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 72px; }
+  .back { font-size: .9rem; }
+  h1 { font-size: 1.6rem; margin: 12px 0 4px; }
+  .job { color: var(--muted); margin: 0 0 28px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 10px; padding-top: 12px; border-top: 2px solid var(--ink); }
+  h3 { font-size: 1.02rem; margin: 22px 0 6px; }
+  a { color: var(--link); word-break: break-word; }
+  ul, ol { padding-left: 1.3em; } li { margin: 4px 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: var(--tint); padding: 1px 5px; border-radius: 4px; }
+  .prep { display: inline-block; font: 600 .72rem/1.4 system-ui; text-transform: uppercase; letter-spacing: .04em; color: var(--prep); border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; } th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
+</style></head><body><main>
+<a class="back" href="../">&larr; All roles</a>
+<h1>Interview Playbook: SWE II, App Service Environment</h1>
+<p class="job">CoreAI (Azure App Service) · Job 200069224 · Level 61 · Redmond</p>
+<h2>Learn first (the domain is new to you)</h2>
+<p>Read the App Service Environment v3 docs before any interview. Know these well enough to explain them simply:
+- <strong>ASE:</strong> a single-tenant App Service deployment injected into a customer's own virtual network (VNet), for isolation and dedicated scale.
+- <strong>External vs. internal (ILB) ASE:</strong> public-facing IP vs. a private IP reachable only inside the network.
+- <strong>VNet basics:</strong> subnets, network security groups (NSGs), private endpoints, route tables, private DNS zones.
+- <strong>Isolated plans:</strong> dedicated workers; scaling means adding or removing VMs for one customer.
+- <strong>Platform servicing:</strong> OS and runtime updates rolled across the fleet without breaking customer apps.</p>
+<h2>5 Likely Questions</h2>
+<h3>1. "Walk me through a live-site incident: how did you use telemetry to scope it?"</h3>
+<ul>
+<li><strong>Map to:</strong> eBay advertising on-call (Slack alerts, Grafana, Log4j logs); Control Center, which tied a metric drop to its likely change in under 10 minutes instead of hours in some cases; Change Radar, which ranks suspect deploys and flag rollouts for an alert.</li>
+<li><strong>Points to hit:</strong> first scope the impact (which customers, regions, services), then find what changed, mitigate first (roll back, fail over), then fix the root cause and prevent the repeat (alert, runbook, automation).</li>
+<li><strong><span class="prep">prep</span></strong> One concrete eBay incident, end to end. This is the most likely question and you don't have one written down yet.</li>
+</ul>
+<h3>2. "How would you roll out a platform update across thousands of customer VMs safely?"</h3>
+<ul>
+<li><strong>Map to:</strong> Jenkins and Altus deploy checks at eBay; Change Radar's view of rollout steps (5% to 25%) as possible causes of alerts.</li>
+<li><strong>Points to hit:</strong></li>
+<li>Roll out in batches or rings, starting with internal and low-risk environments.</li>
+<li>Health checks gate each batch; automatic pause and rollback when they fail.</li>
+<li>Keep spare capacity so customer apps keep running while instances update.</li>
+<li>Respect customer-facing promises (for ASE, customers can choose maintenance preferences); communicate before and after.</li>
+<li>Every change recorded, so on-call can answer "what changed?" fast.</li>
+</ul>
+<h3>3. "Explain how an internal ASE is reachable, and how you'd debug an app that can't reach its database."</h3>
+<ul>
+<li><strong>Map to (adjacent, say so):</strong> SSL on AWS EC2 with Let's Encrypt and Nginx; securing connections from core services to AWS RDS at Worldwide American; VPN and DDNS at Liberty Paper; teaching Database &amp; Networking with Wireshark.</li>
+<li><strong>Points to hit:</strong> work outward layer by layer: DNS resolves? Route exists? NSG allows the port? Private endpoint in the right subnet? Firewall on the database? Test with simple tools first.</li>
+<li><strong>Honesty note:</strong> "My hands-on networking is AWS and on-prem; I haven't run Azure VNets yet." Then show you know the concepts above.</li>
+</ul>
+<h3>4. "Tell me about making a system faster or more scalable."</h3>
+<ul>
+<li><strong>Map to:</strong> Worldwide American: response time cut 80% with asynchronous processing and caching on Spring Cloud with RabbitMQ. Backup: the eBay service that consolidated or split index data across multiple Elasticsearch clusters.</li>
+<li><strong><span class="prep">prep</span></strong> Know what you cached, how you invalidated it, and how you measured the 80%.</li>
+</ul>
+<h3>5. "How do you mentor early-career engineers?"</h3>
+<ul>
+<li><strong>Map to:</strong> led 5 instructors and 5 TAs in the AWS apprenticeship that placed 40 of 43 veterans on AWS teams; taught CS courses at CityU (2020 to 2021); mentored college students on open-source projects at CodeDay (2024).</li>
+<li><strong>Points to hit:</strong> pair on real work, give small owned pieces, review code with reasons not just fixes, and make it safe to ask questions.</li>
+</ul>
+<h2>Also expect</h2>
+<ul>
+<li><strong>"How do you use AI tools and automation?"</strong> Change Radar and the remediation pipeline, both built with Claude Code and both gated by tests and CI. Every model in your remediation eval produced wrong fixes that the gates caught.</li>
+<li><strong>"C#?"</strong> Preferred, not required. Java and Spring map closely; mention the C# course if you've started it.</li>
+<li><strong>"Is Software Engineer your official title at CityU?"</strong> No: HR records say Student Worker (AI Developer / Software Engineer Focus). Say it first, then describe the engineering work. If the application form asks for each title, enter the official one there.</li>
+<li><strong>Level 61:</strong> you're hired against a solid-SWE II bar, so they'll weigh fundamentals and willingness to learn the domain more than Azure depth.</li>
+<li><strong>Coding round:</strong> Java or Python; practice graph and scheduling problems (rolling updates and dependency order are natural topics).</li>
+</ul>
+<h2>Questions to Ask the Hiring Manager</h2>
+<ol>
+<li>"Where does most of the team's live-site load come from today: networking, scaling, or platform servicing?"</li>
+<li>"The posting mentions modernizing the architecture. What's changing, and what would a new engineer own in that work?"</li>
+<li>"How is the team using AI tools and automation in operations today, and where do you want more?"</li>
+<li>"What does success look like in the first six months for someone joining at 61?"</li>
+</ol>
+<h2>Know the team</h2>
+<p>Researched 2026-12-10 from public sources. No public org chart names the App Service or App Service Environment leadership.</p>
+<h3>Where the team sits</h3>
+<ul>
+<li>The posting places the team in <strong>CoreAI</strong>. Microsoft created CoreAI (CoreAI Platform and Tools) in January 2025 to make Azure the foundation for AI, with the AI platform and developer tools built on top. It brought the developer division under an AI-focused mandate.</li>
+<li><strong>Leader:</strong> Jay Parikh, Executive Vice President of CoreAI Platform and Tools (former Meta executive). Reports at the time said about 10,000 employees were consolidated under him.</li>
+<li>App Service and Azure Functions are part of Azure's cloud-native application platform. Microsoft was named a Leader in Gartner's 2026 Magic Quadrant for Cloud-Native Application Platforms.</li>
+</ul>
+<h3>What that means for this role</h3>
+<ul>
+<li>Being in CoreAI explains the posting's line about using AI tools and automation to improve team efficiency. Expect questions on how you use AI in engineering.</li>
+</ul>
+<h3>Sources</h3>
+<ul>
+<li><a href="https://www.itpro.com/technology/artificial-intelligence/Microsoft-coreai-division-satya-nadella" target="_blank" rel="noopener">https://www.itpro.com/technology/artificial-intelligence/Microsoft-coreai-division-satya-nadella</a></li>
+<li><a href="https://benzinga.com/z/45561957" target="_blank" rel="noopener">https://benzinga.com/z/45561957</a></li>
+<li><a href="https://redmondmag.com/articles/2025/01/13/microsoft-announces-core-ai.aspx" target="_blank" rel="noopener">https://redmondmag.com/articles/2025/01/13/microsoft-announces-core-ai.aspx</a></li>
+<li><a href="https://azure.microsoft.com/en-us/blog/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-cloud-native-application-platforms/" target="_blank" rel="noopener">https://azure.microsoft.com/en-us/blog/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-cloud-native-application-platforms/</a></li>
+</ul>
+</main></body></html>

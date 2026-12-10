@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview Playbook: SWE II / Sr. SWE, AI Transformation</title>
+<style>
+  :root { --ink:#1b2430; --muted:#5b6673; --line:#d9dee4; --card:#fff; --paper:#f4f6f8; --link:#0b63c5; --prep:#9a6700; --tint:#eef3f9; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e6edf3; --muted:#9aa6b2; --line:#2b3540; --card:#151c24; --paper:#0e141b; --link:#7cb7ff; --prep:#e0b44c; --tint:#1a2430; } }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: var(--paper); color: var(--ink); }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 72px; }
+  .back { font-size: .9rem; }
+  h1 { font-size: 1.6rem; margin: 12px 0 4px; }
+  .job { color: var(--muted); margin: 0 0 28px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 10px; padding-top: 12px; border-top: 2px solid var(--ink); }
+  h3 { font-size: 1.02rem; margin: 22px 0 6px; }
+  a { color: var(--link); word-break: break-word; }
+  ul, ol { padding-left: 1.3em; } li { margin: 4px 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: var(--tint); padding: 1px 5px; border-radius: 4px; }
+  .prep { display: inline-block; font: 600 .72rem/1.4 system-ui; text-transform: uppercase; letter-spacing: .04em; color: var(--prep); border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; } th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
+</style></head><body><main>
+<a class="back" href="../">&larr; All roles</a>
+<h1>Interview Playbook: SWE II / Sr. SWE, AI Transformation</h1>
+<p class="job">Microsoft Frontier Company · Job 200054590 · IC3 / IC4 · Redmond</p>
+<h2>5 Likely Questions</h2>
+<h3>1. "Walk me through an AI agent or app you took from prototype to production."</h3>
+<ul>
+<li><strong>Map to:</strong> the Google ADK multi-agent framework (custom MCP, Supervisor Agent coordinating retrieval, summarization and reasoning agents) or the RAG chat systems (Gemma via Ollama, ChromaDB, FastAPI, MLflow, GitHub Actions to EC2).</li>
+<li><strong>Points to hit:</strong> the workflow it served, why agents and not a single prompt, how you tested it, how it was deployed, and what you changed after people used it.</li>
+<li><strong><span class="prep">prep</span></strong> Who used it and how many people? What changed for them? This is the first follow-up you'll get, and the profile has no numbers yet. Don't estimate on the spot; know them before the loop.</li>
+</ul>
+<h3>2. "How do you use AI coding tools, and how do you keep quality high?"</h3>
+<ul>
+<li><strong>Map to:</strong> the remediation demo, built with Claude Code as the coding agent; Agent-Poison and the two atlases, which you directed Claude to build; your vibe-coding workshops.</li>
+<li><strong>Points to hit:</strong></li>
+<li>You set the design and the acceptance criteria, and the agent writes code against them.</li>
+<li>Quality comes from gates, not trust: pytest behavior tests, a re-scan, CI on every PR, and your own review.</li>
+<li>The demo's numbers show why: every model produced wrong fixes, including a hallucinated <code>math.eval()</code>, and the gates caught all of them.</li>
+<li><strong>Honesty note:</strong> say plainly which projects Claude built and which parts were yours. This team expects heavy use of agentic tools, so owning that is a strength here.</li>
+</ul>
+<h3>3. "A business team brings you a vague workflow problem. How do you get to a working solution?"</h3>
+<ul>
+<li><strong>Map to:</strong> eBay Control Center. On-call engineers needed to find the change behind a metric drop; you wrote the change-metadata design doc, got it reviewed, integrated ServiceNow data, and cut the search from hours in some cases to under 10 minutes for about 30 people on 4 teams.</li>
+<li><strong>Backup:</strong> the BS in AI strategy work: you turned leadership goals into an executive briefing and a program proposal (MBA and TPM experience behind it).</li>
+<li><strong>Points to hit:</strong> find the real user and the decision they're trying to make, define a measurable outcome first, ship a thin version fast, then iterate on feedback.</li>
+</ul>
+<h3>4. "How do you know an AI solution is working?"</h3>
+<ul>
+<li><strong>Map to:</strong> the remediation eval (labeled cases, decoys, fix rate vs. precision, gates) and Agent-Poison (648 runs, matched clean controls, repeated 8 times because single runs misled).</li>
+<li><strong>Points to hit:</strong></li>
+<li>Offline evals before launch, with cases built to tempt the model into wrong answers.</li>
+<li>Online measures after launch tied to the business outcome: time saved, error rate, human edits, adoption.</li>
+<li>Variance matters: measure more than once at nonzero temperature.</li>
+</ul>
+<h3>5. "How do you build agents that are secure and responsible?"</h3>
+<ul>
+<li><strong>Map to:</strong> the CISSE 2025 threat model of ADK agents (memory poisoning, tool misuse, privilege compromise) and Agent-Poison.</li>
+<li><strong>Points to hit:</strong> least-privilege tools, untrusted input treated as data, human approval for consequential actions, logging and monitoring, and testing defenses per model (only dual-prompt sanitizing reached 0% attack success, on 2 of 3 models, at about 2x cost).</li>
+<li><strong><span class="prep">prep</span></strong> Read Microsoft's Responsible AI Standard (fairness, reliability and safety, privacy and security, inclusiveness, transparency, accountability) and connect it to your threat-model mitigations. Security is your strength; Responsible AI is broader.</li>
+</ul>
+<h2>Also expect</h2>
+<ul>
+<li><strong>Production incident (behavioral):</strong> eBay ads on-call, root cause analysis from Slack alerts, Grafana and Log4j logs. <strong><span class="prep">prep</span></strong> Have one concrete incident ready.</li>
+<li><strong>"Is Software Engineer your official title at CityU?"</strong> No: HR records say Student Worker (AI Developer / Software Engineer Focus). Say it first, then describe the engineering work. If the application form asks for each title, enter the official one there.</li>
+<li><strong>"Have you used Microsoft's AI stack?"</strong> <strong><span class="prep">prep</span></strong> Answer honestly (Azure OpenAI, Azure AI Foundry, Copilot Studio, Semantic Kernel). If not, map what you know: ADK agents and MCP tools map to Microsoft's agent frameworks and MCP support.</li>
+<li><strong>Coding round:</strong> Python or Java. Practice API and data-processing problems; this team builds integrations.</li>
+<li><strong>IC3 vs. IC4:</strong> the posting allows both. Aim for IC3 (61-62) and let the loop decide.</li>
+</ul>
+<h2>Know the org (see org-notes.md)</h2>
+<ul>
+<li>Microsoft Frontier Company launched in July 2026 as a separate business that delivers AI transformation to customers ($2.5B, about 6,000 experts at customer sites; president Rodrigo Kede Lima). This team transforms how Frontier Company itself operates.</li>
+<li>Say why that excites you: internal solutions built here can become the patterns Frontier Company brings to customers.</li>
+</ul>
+<h2>Questions to Ask the Hiring Manager</h2>
+<ol start="4">
+<li>"Do solutions this team builds for Frontier Company's own operations ever become offerings for customers?"</li>
+<li>"How does the team choose which workflows to transform, and how do you measure whether a solution worked?"</li>
+<li>"What does 'production-ready' mean here for an agent or AI app: who operates it after launch, and what's the bar for reliability and Responsible AI review?"</li>
+<li>"Which agent stack and agentic coding tools does the team use today, and how much room is there to bring in new ones?"</li>
+</ol>
+<h2>Know the team</h2>
+<p>Researched 2026-12-10 from public sources. No public org chart exists for this team; this is what the public record shows.</p>
+<h3>Where the team sits</h3>
+<ul>
+<li><strong>Microsoft Frontier Company</strong> is a separate operating business that Microsoft announced in July 2026. It delivers "Frontier Transformation" (AI-driven business transformation) to customers, backed by a $2.5B investment and about 6,000 industry and engineering experts who work at customer sites.</li>
+<li><strong>President:</strong> Rodrigo Kede Lima, who oversees product strategy, sales, services, support, marketing, operations and revenue for the commercial business.</li>
+<li>Microsoft describes the company as deliberately <strong>flat and fast, with one front door for customers</strong>. It has engaged on nearly 500 projects with over 200 customers in 28 countries (Microsoft's own figures).</li>
+</ul>
+<h3>What that means for this role</h3>
+<ul>
+<li>The posting says the AI Transformation team transforms <strong>how Microsoft Frontier Company itself operates</strong>. So you'd build internal AI agents and workflows for a young, fast-growing services business, not customer projects directly.</li>
+<li>Expect a startup-like pace: a new org, flat structure, "builder mindset" and "bias toward action" in the posting.</li>
+<li>A strong story here: your solutions could become patterns that Frontier Company later uses with customers. Ask about that in the interview.</li>
+</ul>
+<h3>Related public context</h3>
+<ul>
+<li>Microsoft's own internal AI transformation ran through cross-company councils across corporate functions, go-to-market and engineering (Microsoft blog, Sept 2026).</li>
+</ul>
+<h3>Sources</h3>
+<ul>
+<li><a href="https://blogs.microsoft.com/blog/2026/07/02/microsoft-frontier-company/" target="_blank" rel="noopener">https://blogs.microsoft.com/blog/2026/07/02/microsoft-frontier-company/</a></li>
+<li><a href="https://www.fierce-network.com/cloud/microsoft-launches-frontier-company-25b-scaling-enterprise-ai-transformation" target="_blank" rel="noopener">https://www.fierce-network.com/cloud/microsoft-launches-frontier-company-25b-scaling-enterprise-ai-transformation</a></li>
+<li><a href="https://blogs.microsoft.com/blog/2026/11/12/from-ai-ambition-to-business-impact/" target="_blank" rel="noopener">https://blogs.microsoft.com/blog/2026/11/12/from-ai-ambition-to-business-impact/</a></li>
+<li><a href="https://blogs.microsoft.com/blog/2026/09/17/what-weve-learned-from-microsofts-own-ai-transformation/" target="_blank" rel="noopener">https://blogs.microsoft.com/blog/2026/09/17/what-weve-learned-from-microsofts-own-ai-transformation/</a></li>
+</ul>
+<h3>Hiring manager</h3>
+</main></body></html>

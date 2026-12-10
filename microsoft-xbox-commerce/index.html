@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview Playbook: SWE II, Backend, Xbox Commerce</title>
+<style>
+  :root { --ink:#1b2430; --muted:#5b6673; --line:#d9dee4; --card:#fff; --paper:#f4f6f8; --link:#0b63c5; --prep:#9a6700; --tint:#eef3f9; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e6edf3; --muted:#9aa6b2; --line:#2b3540; --card:#151c24; --paper:#0e141b; --link:#7cb7ff; --prep:#e0b44c; --tint:#1a2430; } }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: var(--paper); color: var(--ink); }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 72px; }
+  .back { font-size: .9rem; }
+  h1 { font-size: 1.6rem; margin: 12px 0 4px; }
+  .job { color: var(--muted); margin: 0 0 28px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 10px; padding-top: 12px; border-top: 2px solid var(--ink); }
+  h3 { font-size: 1.02rem; margin: 22px 0 6px; }
+  a { color: var(--link); word-break: break-word; }
+  ul, ol { padding-left: 1.3em; } li { margin: 4px 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: var(--tint); padding: 1px 5px; border-radius: 4px; }
+  .prep { display: inline-block; font: 600 .72rem/1.4 system-ui; text-transform: uppercase; letter-spacing: .04em; color: var(--prep); border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; } th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
+</style></head><body><main>
+<a class="back" href="../">&larr; All roles</a>
+<h1>Interview Playbook: SWE II, Backend, Xbox Commerce</h1>
+<p class="job">Consumer Commerce Platform (Retail Federation) · Job 200069480 · IC3 · Redmond</p>
+<h2>5 Likely Questions</h2>
+<h3>1. "Design an API that lets retail partners activate or redeem a digital product code."</h3>
+<ul>
+<li><strong>Map to:</strong> Worldwide American (async processing, RabbitMQ, caching, auth layer), CloudEagle (validating partner-facing Okta APIs at 98%+ accuracy), eBay Control Center (traceability of every change).</li>
+<li><strong>Points to hit:</strong></li>
+<li>Partner authentication and per-partner rate limits.</li>
+<li><strong>Idempotency keys</strong>, so a retried request never redeems a code twice.</li>
+<li>A state machine for each code (issued, sold, activated, redeemed, revoked) with every transition written to an audit log. This is the "transaction integrity, traceability, auditability" in the posting.</li>
+<li>Synchronous API for the partner, asynchronous fulfillment behind a queue, with retries and a dead-letter queue.</li>
+<li>Reconciliation jobs that compare partner sales reports with internal records.</li>
+<li>Metrics per partner: success rate, latency, error codes.</li>
+</ul>
+<h3>2. "Walk me through a production incident you handled."</h3>
+<ul>
+<li><strong>Map to:</strong> eBay advertising on-call, root cause analysis from Slack alerts, Grafana and Log4j logs.</li>
+<li><strong><span class="prep">prep</span></strong> You need one concrete incident: how it was detected, how you narrowed it down, the fix, and what you changed afterward (a runbook, an alert, an automation). This is the most likely question for this team and you don't have one written down yet.</li>
+<li><strong>Bridge:</strong> Control Center existed because this search was slow; it cut tying a metric drop to a change from hours in some cases to under 10 minutes. Then show Change Radar (clarkngo.github.io/change-radar): the same idea rebuilt on your own, with ranked suspects for an alert and a Grafana webhook.</li>
+</ul>
+<h3>3. "How would you roll out a risky change to a service partners depend on?"</h3>
+<ul>
+<li><strong>Map to:</strong> eBay Jenkins and Altus build and deploy checks; experiment changes tracked in Control Center; Change Radar, which treats feature-flag rollout steps (for example 5% to 25%) as changes that can cause an alert.</li>
+<li><strong>Points to hit:</strong> deployment rings (internal, then a small slice of traffic, then everyone), feature flags as kill switches, health checks that trigger automatic rollback, and backward-compatible API contracts so partners don't break.</li>
+<li><strong><span class="prep">prep</span></strong> What did Altus do when a deploy failed its checks? Did eBay use feature flags or staged rollouts on your services? Don't claim rings or flags unless you used them; say "I'd add" otherwise.</li>
+</ul>
+<h3>4. "Tell me about a performance improvement you made."</h3>
+<ul>
+<li><strong>Map to:</strong> Worldwide American: response time cut 80% with asynchronous processing and caching on Spring Cloud with RabbitMQ.</li>
+<li><strong><span class="prep">prep</span></strong> Know the specifics: which calls were slow, what you moved to async, what you cached, how you handled cache invalidation, and how you measured the 80%.</li>
+</ul>
+<h3>5. "How do you know a service is healthy?"</h3>
+<ul>
+<li><strong>Map to:</strong> Grafana dashboards and Log4j logs at eBay.</li>
+<li><strong>Points to hit (vocabulary to learn before the loop):</strong></li>
+<li>SLI: a measured signal, like the share of redemptions that succeed in under 500 ms.</li>
+<li>SLO: the target for it, like 99.9% over 30 days; the remainder is the error budget.</li>
+<li>Distributed tracing (for example OpenTelemetry): follows one request across services with spans, so you can see which hop was slow.</li>
+<li>Alert on symptoms users feel (error rate, latency), not every internal metric.</li>
+<li><strong>Honesty note:</strong> you've used dashboards and logs; say tracing and formal SLOs are what you'd add, not what you ran.</li>
+</ul>
+<h2>Also expect</h2>
+<ul>
+<li><strong>"Walk me through Change Radar."</strong> Know the scoring: how it ranks a suspect (time before the alert, same or upstream service, change type, risk signals) and what the Guidelines page measures (ticket, owner, rollback plan). Say the data is synthetic and that you built it with Claude Code; be ready to say which parts you wrote or designed. <strong><span class="prep">prep</span></strong> Re-read docs/scoring.md in the repo before the loop.</li>
+<li><strong>"How do you use AI-assisted tools?"</strong> You built Change Radar and the remediation service with Claude Code, and quality came from tests, a re-scan and CI, not from trusting the agent. Every model in your eval produced wrong fixes that the gates caught.</li>
+<li><strong>"Is Software Engineer your official title at CityU?"</strong> No: HR records say Student Worker (AI Developer / Software Engineer Focus). Say it first, then describe the engineering work. If the application form asks for each title, enter the official one there.</li>
+<li><strong>"Have you used Azure?"</strong> Not in production. Map AWS to Azure: EC2 to Azure VMs or App Service, RDS to Azure SQL, S3 to Blob Storage, RabbitMQ to Service Bus.</li>
+<li><strong>C#:</strong> not required. Java and Spring map closely; mention the C# course if you've started it.</li>
+<li><strong>In-office:</strong> this role is 4 days a week. Be ready to say yes without hesitation if you apply.</li>
+<li><strong>Coding round:</strong> Java or Python. Practice hash maps, queues, and designing a small stateful class (for example a code-redemption tracker).</li>
+</ul>
+<h2>Questions to Ask the Hiring Manager</h2>
+<ol>
+<li>"What does on-call look like for Retail Federation today, and which recurring issues would you most like automated away?"</li>
+<li>"How do you measure service health for partners: do you have SLOs per partner or per API, and where do they fall short?"</li>
+<li>"What's the hardest part of onboarding a new retail partner right now, and how much of that is engineering versus process?"</li>
+</ol>
+<h2>Know the team</h2>
+<h3>What the public record shows</h3>
+<ul>
+<li>No public source names the <strong>Consumer Commerce Platform</strong> organization or the <strong>Retail Federation</strong> service, or shows their reporting line. These look like internal names.</li>
+<li>The product side is public: Xbox and Microsoft Store sell <strong>digital download codes and gift cards through retailers</strong> (for example Target and GameStop), redeemable on Xbox, Windows and the Microsoft Store. Retail Federation is the backend that lets those partners sell, activate and redeem them.</li>
+<li>Xbox Wire's "Get to Know Our Team" series has profiled people in Xbox commerce roles (for example a commerce and subscriptions TPM), which is useful background on how the commerce group describes its work.</li>
+</ul>
+<h3>What that means for this role</h3>
+<ul>
+<li>Learn the customer flow end to end before the interview: buy a code at a retailer, the retailer's system activates it, the customer redeems it on a console or PC. Each step is a place where idempotency, auditability and partner reliability matter.</li>
+<li>Ask Erin how Retail Federation fits within Consumer Commerce Platform and which teams it depends on.</li>
+</ul>
+<h3>Sources</h3>
+<ul>
+<li><a href="https://news.xbox.com/en-us/?p=177774" target="_blank" rel="noopener">https://news.xbox.com/en-us/?p=177774</a></li>
+<li><a href="https://www.gamerevolution.com/news/8910-digital-xbox-one-download-codes-available-at-retail" target="_blank" rel="noopener">https://www.gamerevolution.com/news/8910-digital-xbox-one-download-codes-available-at-retail</a></li>
+<li><a href="https://www.microsoft.com/en-us/p/xbox-gift-card-digital-code/cfq7ttc0k63h" target="_blank" rel="noopener">https://www.microsoft.com/en-us/p/xbox-gift-card-digital-code/cfq7ttc0k63h</a></li>
+<li><a href="https://news.xbox.com/en-us/2024/02/16/get-to-know-our-team-tyler-technical-program-manager-commerce-subscriptions/" target="_blank" rel="noopener">https://news.xbox.com/en-us/2024/02/16/get-to-know-our-team-tyler-technical-program-manager-commerce-subscriptions/</a></li>
+</ul>
+</main></body></html>

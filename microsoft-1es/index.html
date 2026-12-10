@@ -418,7 +418,7 @@
         <div class="pitch">
           <ol>
             <li class="say">I'm a software engineer who builds tooling that other engineering teams depend on, mostly in Java and Python.</li>
-            <li class="say">At eBay I owned part of Control Center: I pulled deployment and experiment change data from ServiceNow into it, so when revenue dipped, engineers could find the likely change in under 10 minutes instead of hours.</li>
+            <li class="say">At eBay I owned part of Control Center: I pulled deployment and experiment change data from ServiceNow into it, so when revenue dipped, engineers on about 4 teams could find the likely change in under 10 minutes instead of hours in some cases.</li>
             <li class="say">I was on the on-call rotation for the advertising systems, and I used that change data to get other teams to follow guidelines for risky changes.</li>
             <li class="say">Since 2024 I've been building AI agents at City University of Seattle: a multi-agent framework on Google ADK with MCP, and I threat-modeled those agents against the OWASP Agentic Security Initiative and presented it at CISSE 2025.</li>
             <li class="say">This team sits exactly where those meet: engineering systems, security, and agents that open pull requests teams can trust. That's why I'm here.</li>
@@ -638,7 +638,7 @@
               <div>Certificates</div><p>X.509 certificates prove identity for TLS and code signing. Expired or rotated certs are a classic source of outages.</p>
               <div>Least privilege</div><p>Give the bot only the permissions the task needs: open PRs, not merge them; read one repo, not all.</p>
             </div>
-            <p class="example">Your adjacent evidence: Okta user-assignment testing at CloudEagle (98%+ accuracy across 15 apps and 500 users) is access control; you built an authentication layer at Worldwide American and JWT/Auth0 route protection at CodeDay. Say "adjacent," not "expert."</p>
+            <p class="example">Your adjacent evidence: Okta user-assignment testing at CloudEagle (98%+ accuracy across 15 apps and 500 users) is access control; you built an authentication layer at Worldwide American, set up SSL there on an AWS EC2 server with Let's Encrypt and Nginx, and did JWT/Auth0 route protection at CodeDay. Say "adjacent," not "expert."</p>
             <p class="takeaway">For any design question, say where the sandbox walls are, how you'd detect tampering, and what the token can and cannot do.</p>
             <div class="quiz" data-quiz="iso"></div>
           </article>
@@ -735,7 +735,7 @@
             <article class="term" data-cat="sec"><h4>Least privilege</h4><p class="plain">Give each identity only the access it needs, nothing more.</p><dl class="facets"><dt>Your angle</dt><dd>Okta assignment testing at CloudEagle was about correct access.</dd><dt>If asked</dt><dd class="ask">"The bot can open PRs on one repo; it can't merge, and its token expires after the job."</dd></dl></article>
             <article class="term" data-cat="sec"><h4>Isolation <span class="aka">sandboxing</span></h4><p class="plain">Running untrusted work where it can't reach anything else.</p><dl class="facets"><dt>Your angle</dt><dd>Thin in your profile; prepare a crisp answer.</dd><dt>If asked</dt><dd class="ask">"Each agent run gets a fresh container, no secrets, and network access only to the package registry."</dd></dl></article>
             <article class="term" data-cat="sec"><h4>Integrity checking</h4><p class="plain">Verifying that code or packages haven't been changed by someone they shouldn't have.</p><dl class="facets"><dt>Your angle</dt><dd>Thin in your profile; tie to lockfile hashes and signed commits.</dd><dt>If asked</dt><dd class="ask">"Hashes in the lockfile, signed commits from the bot, and build provenance."</dd></dl></article>
-            <article class="term" data-cat="sec"><h4>Certificate <span class="aka">X.509</span></h4><p class="plain">A digital ID card signed by a trusted authority, used for TLS and code signing.</p><dl class="facets"><dt>Your angle</dt><dd>Thin in your profile. Know the basics: issuance, expiry, rotation.</dd><dt>If asked</dt><dd class="ask">"Expiring certs are a remediation problem too: find them early, rotate automatically."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>Certificate <span class="aka">X.509</span></h4><p class="plain">A digital ID card signed by a trusted authority, used for TLS and code signing.</p><dl class="facets"><dt>Your angle</dt><dd>Set up SSL at Worldwide American: Let's Encrypt certificates on an AWS EC2 server, behind Nginx. Know renewal (90-day certs, automated) and expiry monitoring.</dd><dt>If asked</dt><dd class="ask">"I set up Let's Encrypt with Nginx on EC2. Short-lived certs force automated renewal, and expiring certs are a remediation problem too: find them early, rotate automatically."</dd></dl></article>
             <article class="term" data-cat="sec"><h4>Supply-chain attack</h4><p class="plain">Attacking you through a tool or package you trust, instead of directly.</p><dl class="facets"><dt>Your angle</dt><dd>Why a remediation bot must never pull from untrusted sources.</dd><dt>If asked</dt><dd class="ask">"The remediation pipeline is itself part of the supply chain, so it needs the same protection."</dd></dl></article>
             <article class="term" data-cat="sec"><h4>Defense in depth</h4><p class="plain">Several layers of protection, so one failure doesn't mean a breach.</p><dl class="facets"><dt>Your angle</dt><dd>The job post names it next to remediation.</dd><dt>If asked</dt><dd class="ask">"Fixing the vulnerability is one layer; guardrails that stop the next one are another."</dd></dl></article>
           </div>
@@ -788,11 +788,11 @@
             <div class="pc-head"><span class="step">A</span><h3>eBay Control Center: from hours to under 10 minutes</h3></div>
             <div class="recipe">
               <div>Situation</div><p>When ad revenue or key metrics dropped, engineers manually hunted for the change that caused it. In some cases that took hours.</p>
-              <div>Action</div><p>Integrated deployment and experimentation change data from ServiceNow into Control Center. Built Spring Batch jobs from ServiceNow and internal APIs into Elasticsearch, plus React/Ant Design views and validation rules.</p>
-              <div>Result</div><p>Relevant recent changes surfaced within 10 minutes, sometimes seconds depending on polling. You then used the data to get other teams to follow site-impacting change guidelines.</p>
+              <div>Action</div><p>Wrote the change-metadata design doc (reviewed by the team), then integrated deployment and experimentation change data from ServiceNow into Control Center. Built Spring Batch jobs from ServiceNow and internal APIs into Elasticsearch, plus React/Ant Design views and validation rules.</p>
+              <div>Result</div><p>About 30 people across 4 ads-adjacent teams used it. Relevant recent changes surfaced within 10 minutes, sometimes seconds depending on polling, instead of hours in some cases. You then used the data to get other teams to follow site-impacting change guidelines.</p>
               <div>Use it for</div><p>"Tell me about your most impactful project." "Engineering systems." "Data-driven influence." "Supporting on-call engineers."</p>
             </div>
-            <p class="note"><span class="x">prep</span> How many teams adopted the guidelines? What data convinced them? Who pushed back?</p>
+            <p class="note"><span class="x">prep</span> The teams you named: experimentation, reporting/insights, attribution core, ads fraud, ads infrastructure. That is 5, and the resume says 4 ads-adjacent teams; be ready to say which one was your own. Still open: what the guideline was, what data convinced them, who pushed back. Have one detail from the design doc ready (a field, a validation rule, or a tradeoff).</p>
           </article>
           <article class="plain-card" id="s-libs">
             <div class="pc-head"><span class="step">B</span><h3>eBay shared libraries: duplication from ~20% to ~5%</h3></div>
@@ -852,6 +852,26 @@
               <div>Use it for</div><p>"Leadership." "Working with stakeholders." "Growth mindset." Keep it short; this is an engineering role.</p>
             </div>
           </article>
+          <article class="plain-card" id="s-upgrades">
+            <div class="pc-head"><span class="step">H</span><h3>eBay: dependency upgrades, deploy checks, cross-cluster reindexing</h3></div>
+            <div class="recipe">
+              <div>Situation</div><p>Ads services needed library upgrades and safe deploys, and Elasticsearch/OpenSearch index data had to be consolidated or split across clusters.</p>
+              <div>Action</div><p>Upgraded library dependencies across about 4 services (ads control center, ads metadata, ads infra common, ads intermediary, ads sre job are the services you worked on). Configured build and deploy checks in Jenkins and the Altus deployment pipeline. Moved index data across multiple clusters with <span class="mono">POST _reindex</span> on the destination cluster, with <span class="mono">source.remote</span> pointing at the source cluster.</p>
+              <div>Result</div><p>No numbers recorded. Keep it as a "how I work" story, not a metrics story.</p>
+              <div>Use it for</div><p>"Have you done dependency updates?" "Guardrails in CI/CD." "A data migration you did."</p>
+            </div>
+            <p class="note"><span class="x">prep</span> Name one library you upgraded and why, and one thing a deploy check caught or blocked. For the reindex: remote hosts must be allowlisted on the destination (<span class="mono">reindex.remote.whitelist</span>); say whether you hit that.</p>
+          </article>
+          <article class="plain-card" id="s-demo">
+            <div class="pc-head"><span class="step">I</span><h3>Remediation demo: gated fixes and a 14-case eval</h3></div>
+            <div class="recipe">
+              <div>Situation</div><p>You wanted hands-on evidence for this team's exact problem: automated security fixes teams can trust.</p>
+              <div>Action</div><p>Built a scan, propose, verify, PR pipeline in Python: 8 vulnerability rules, 4 gates (parses, tests pass, finding gone on re-scan, no new findings), Dependabot with grouped updates, and GitHub Actions CI.</p>
+              <div>Result</div><p>Rules fixed 9 of 13; the best of four local models (mistral-nemo 12b) fixed 10 of 13; the gates rejected every bad fix, including a hallucinated <span class="mono">math.eval()</span>.</p>
+              <div>Use it for</div><p>"How would you know an agent's fix is good?" "Have you used Dependabot?" "Design a remediation service." Always call it a personal project.</p>
+            </div>
+            <p class="note">Link: <a href="https://clarkngo.github.io/remediation-agent-demo/" target="_blank" rel="noopener">clarkngo.github.io/remediation-agent-demo</a></p>
+          </article>
         </div>
         <div class="tbl">
           <table>
@@ -864,6 +884,8 @@
               <tr><td>Agents / AI</td><td>E · ADK framework</td><td>D · CISSE</td></tr>
               <tr><td>Code reuse / design</td><td>B · shared libraries</td><td>Worldwide American, −80% response time</td></tr>
               <tr><td>Data analysis to prioritize</td><td>C · metric inaccuracies</td><td>Thomson Reuters database validation</td></tr>
+              <tr><td>Dependencies / CI guardrails</td><td>H · upgrades and deploy checks</td><td>I · remediation demo</td></tr>
+              <tr><td>Agent evals / remediation design</td><td>I · remediation demo</td><td>E · ADK framework</td></tr>
             </tbody>
           </table>
         </div>
@@ -909,8 +931,8 @@
             </div></details>
           <details><summary><span>Have you used Dependabot?</span><span class="lvl">gap</span></summary>
             <div class="ans">
-              <p>Answer honestly; your profile doesn't confirm it. Then show you understand it and why it's hard at scale.</p>
-              <p>Say: "Not in a production setting. I know how it works: alerts from the advisory database, security updates to the minimum patched version, version updates via dependabot.yml. What interests me is the part it doesn't solve on its own: getting fixes merged at scale and handling bumps that need code changes." If you build the small agent project from your audit first, mention it here.</p>
+              <p>Answer honestly: not in production, but you configured it in your demo, and you did manual dependency upgrades at eBay (story H).</p>
+              <p>Say: "Not in production. I configured it in my remediation demo: security updates plus grouped minor and patch updates, and on its first run it raised 21 alerts and opened 5 PRs. At eBay I upgraded dependencies across about 4 services by hand, which is exactly the toil Dependabot removes. What interests me is the part it doesn't solve on its own: getting fixes merged at scale and handling bumps that need code changes." Link: <a href="https://clarkngo.github.io/remediation-agent-demo/" target="_blank" rel="noopener">remediation demo</a>.</p>
             </div></details>
           <details><summary><span>You don't have C# or Azure experience. Why should we hire you?</span><span class="lvl">gap</span></summary>
             <div class="ans">
@@ -924,13 +946,13 @@
             </div></details>
           <details><summary><span>Why did you leave eBay, and what have you done since 2023?</span><span class="lvl">career gap</span></summary>
             <div class="ans">
-              <p><span class="x">prep</span> Your profile doesn't say why the eBay contract ended. Write a one-sentence, true answer and practice it. Keep it neutral and short, then pivot to what you built since: agents, RAG, the CISSE talk, an MBA, now a Data Science master's.</p>
+              <p><span class="x">prep</span> Your profile doesn't say why the eBay contract ended. Write a one-sentence, true answer and practice it. The resume now shows eBay ending 09/2023 and CityU starting 01/2024 (Liberty Paper was cut). If asked about those months, a short IT consulting engagement in the Philippines (11/2023 to 12/2023) is true and fine to mention. Then pivot to what you built since: agents, RAG, the CISSE talk, an MBA, now a Data Science master's.</p>
               <p>Say (shape only): "[True reason in one sentence]. Since then I've focused on AI engineering: I built and shipped agent and RAG systems and published security research on agents, which is exactly why this role fits."</p>
             </div></details>
           <details><summary><span>Tell me about a time you got teams to change how they work.</span><span class="lvl">behavioral · influence</span></summary>
             <div class="ans">
               <p>Story A: site-impacting change guidelines at eBay, backed by Control Center data. Lead with the data, then the outcome.</p>
-              <p><span class="x">prep</span> Number of teams, the specific guideline, the objection you faced.</p>
+              <p>About 30 people on 4 ads-adjacent teams used Control Center. <span class="x">prep</span> The specific guideline and the objection you faced.</p>
             </div></details>
           <details><summary><span>Walk me through a production incident you handled.</span><span class="lvl">behavioral · DRI</span></summary>
             <div class="ans">
@@ -1217,7 +1239,7 @@
     ideas: [
       { q: "According to the job post, why are security findings increasing?", o: ["Engineers write worse code", "Agents make exploiting vulnerabilities easier", "Dependabot is noisier", "Microsoft hired more testers"], a: 1, w: "The post says agents make exploiting vulnerabilities easier than ever." },
       { q: "When does a remediation PR actually reduce risk?", o: ["When it is opened", "When it is merged and deployed", "When CI starts", "When the finding is assigned"], a: 1, w: "An unmerged PR fixes nothing." },
-      { q: "Which preferred skill is your biggest gap?", o: ["RDBMS / NoSQL", "Evaluating agents' effectiveness", "Coding in Java or Python", "Building agents"], a: 1, w: "You've built agents but haven't run formal evaluations." },
+      { q: "Which preferred skill is your biggest gap?", o: ["RDBMS / NoSQL", "Evaluating agents' effectiveness", "Coding in Java or Python", "Building agents"], a: 1, w: "You've built agents; your evals are demo-level only." },
       { q: "How does a central team like 1ES get security fixes into thousands of repos?", o: ["It edits every repo itself", "Policies, KPIs and automated PRs, adopted by many teams", "It waits for teams to notice", "It forces auto-merge everywhere"], a: 1, w: "The post: remediations and policies built with teams that define KPIs." },
       { q: "Which eBay story is your best evidence of cross-team influence?", o: ["The Elasticsearch cluster API", "Using change data to get teams to follow site-impacting change guidelines", "Maven builds", "Interview panels"], a: 1, w: "Data-driven influence across teams, the same skill policy work needs." }
     ],
@@ -1284,6 +1306,9 @@
     stories: [
       { q: "Best story for 'Tell me about a time you influenced other teams'?", o: ["A · Control Center change guidelines", "G · apprenticeship", "F · Okta", "B · shared libraries"], a: 0, w: "Data-backed influence across teams." },
       { q: "Okta testing at CloudEagle covered…", o: ["5 apps, 50 users", "15 apps, 500 users, 98%+ accuracy", "500 apps", "1 app"], a: 1, w: "Know it cold." },
+      { q: "About how many people used Control Center?", o: ["About 30, across 4 ads-adjacent teams", "About 300", "Only your own team", "All of eBay"], a: 0, w: "Say \"about\": it's an estimate." },
+      { q: "How did you move index data between Elasticsearch clusters?", o: ["POST _reindex on the destination with source.remote pointing at the source", "Copied files by hand", "Snapshots only", "Logstash"], a: 0, w: "And the source host must be allowlisted on the destination." },
+      { q: "Where did you set up SSL?", o: ["Worldwide American: Let's Encrypt with Nginx on AWS EC2", "eBay Altus", "CloudEagle Okta", "CityU MLflow"], a: 0, w: "Your best concrete certificates story." },
       { q: "Which story still needs a specific incident before the loop?", o: ["C · eBay on-call", "F · Okta", "G · apprenticeship", "B · shared libraries"], a: 0, w: "It's the most likely DRI question." },
       { q: "Worldwide American's result?", o: ["Response time −80%", "Duplication −15%", "98% accuracy", "40 of 43"], a: 0, w: "Async processing and caching." },
       { q: "How many veterans moved on to AWS teams?", o: ["43 of 43", "40 of 43", "30 of 43", "93"], a: 1, w: "93%. Cost down 40% ($72,000 over two years)." },

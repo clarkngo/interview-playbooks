@@ -1,8 +1,60 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Interview Playbooks</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 16px;color:#1b2430}@media(prefers-color-scheme:dark){body{background:#0e141b;color:#e6edf3}a{color:#7cb7ff}}</style>
-</head><body>
+<style>
+  :root { --ink:#1b2430; --muted:#5b6673; --line:#d9dee4; --card:#fff; --paper:#f4f6f8; --link:#0b63c5; --ok:#1d7a46; --warn:#9a6700; --off:#8a94a0; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e6edf3; --muted:#9aa6b2; --line:#2b3540; --card:#151c24; --paper:#0e141b; --link:#7cb7ff; --ok:#56c98b; --warn:#e0b44c; --off:#6d7782; } }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: var(--paper); color: var(--ink); }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { margin: 0 0 6px; font-size: 1.7rem; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  a { color: var(--link); }
+  .wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .94rem; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td.role b { display: block; }
+  td.role span { color: var(--muted); font-size: .86rem; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid currentColor; white-space: nowrap; }
+  .pill.ok { color: var(--ok); } .pill.warn { color: var(--warn); } .pill.off { color: var(--off); }
+  tr.closed td { color: var(--off); }
+  .links a { display: inline-block; margin-right: 10px; white-space: nowrap; }
+  .note { color: var(--muted); font-size: .86rem; margin-top: 14px; }
+</style>
+</head><body><main>
 <h1>Interview Playbooks</h1>
-<ul><li><a href="microsoft-1es/">Microsoft SWE 2, 1ES Remediation and Dependabot</a></li></ul>
-</body></html>
+<p class="sub">Roles in progress, with job IDs and apply links for quick reference.</p>
+<div class="wrap"><table>
+  <thead><tr><th>Role</th><th>Job ID</th><th>Posted</th><th>Level</th><th>Status</th><th>Links</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="role"><b>Software Engineer II / Sr. Software Engineer</b><span>AI Transformation, Microsoft Frontier Company · Redmond, 3 days/week in office</span></td>
+      <td class="mono">200054590</td>
+      <td class="mono">2026-12-09</td>
+      <td>IC3 / IC4</td>
+      <td><span class="pill ok">Open</span></td>
+      <td class="links"><a href="https://apply.careers.microsoft.com/careers/apply?pid=1970393556992027" target="_blank" rel="noopener">Apply</a></td>
+    </tr>
+    <tr>
+      <td class="role"><b>Software Engineer II</b><span>App Service Environment, CoreAI (Azure) · Redmond, 3 days/week in office</span></td>
+      <td class="mono">200069224</td>
+      <td class="mono">2026-12-02</td>
+      <td>IC3</td>
+      <td><span class="pill ok">Open</span></td>
+      <td class="links"><a href="https://apply.careers.microsoft.com/careers/apply?pid=1970393557109136" target="_blank" rel="noopener">Apply</a></td>
+    </tr>
+    <tr class="closed">
+      <td class="role"><b>Software Engineer 2, Engineering Systems</b><span>1ES Remediation and Dependabot, CoreAI · Redmond, hybrid</span></td>
+      <td class="mono">LinkedIn 4489484832</td>
+      <td class="mono">2026-12-08*</td>
+      <td>IC3</td>
+      <td><span class="pill off">Closed</span></td>
+      <td class="links"><a href="microsoft-1es/">Playbook</a><a href="https://apply.careers.microsoft.com/careers/job/1970393557055979" target="_blank" rel="noopener">Posting</a></td>
+    </tr>
+  </tbody>
+</table></div>
+<p class="note">* Date saved, not posted. The 1ES posting stopped accepting applications on 2026-12-10. Levels: IC3 is Software Engineer II (61-62); IC4 is Senior (63-64).</p>
+</main></body></html>

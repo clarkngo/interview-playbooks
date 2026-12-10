@@ -453,7 +453,7 @@
             <span class="tag">Agents with guardrails + evaluation</span>
             <h3>An agent with write access is a new attack surface</h3>
             <p>An agent that edits code can be tricked, can overreach, or can write a wrong fix that looks right. You need limits on what it can touch, and a way to measure if its fixes are good.</p>
-            <p class="ev">Preferred qualifications: "building agents and evaluating their effectiveness" and "threat modeling, isolation, integrity checking." Your evidence: ADK multi-agent framework; CISSE 2025 threat model. Your gap: no production agent evals. Your bridge: a demo eval in your <a href="https://clarkngo.github.io/remediation-agent-demo/" target="_blank" rel="noopener">remediation demo</a> (14 cases, rules plus four local models, verification gates).</p>
+            <p class="ev">Preferred qualifications: "building agents and evaluating their effectiveness" and "threat modeling, isolation, integrity checking." Your evidence: ADK multi-agent framework; CISSE 2025 threat model. Your gap: no production agent evals. Your bridge: two personal evals, the <a href="https://clarkngo.github.io/remediation-agent-demo/" target="_blank" rel="noopener">remediation demo</a> (14 cases, rules plus four local models, verification gates) and <a href="https://clarkngo.github.io/agent-poison/" target="_blank" rel="noopener">Agent-Poison</a> (648 prompt-injection runs, 3 models, 4 defenses).</p>
           </div>
           <div class="idea">
             <span class="tag">Policy at scale / KPIs</span>
@@ -731,7 +731,7 @@
             <article class="term" data-cat="sec"><h4>KEV catalog</h4><p class="plain">CISA's list of vulnerabilities known to be exploited in the wild.</p><dl class="facets"><dt>Your angle</dt><dd>A simple, defensible "fix these first" rule.</dd><dt>If asked</dt><dd class="ask">"Anything on KEV goes to the top of the queue regardless of CVSS."</dd></dl></article>
             <article class="term" data-cat="sec"><h4>Threat modeling</h4><p class="plain">Thinking through how a system could be attacked before an attacker does.</p><dl class="facets"><dt>Your angle</dt><dd>Your CISSE 2025 presentation on Google ADK agents.</dd><dt>If asked</dt><dd class="ask">"I start with a diagram of trust boundaries, then walk STRIDE at each boundary."</dd></dl></article>
             <article class="term" data-cat="sec"><h4>STRIDE</h4><p class="plain">Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.</p><dl class="facets"><dt>Your angle</dt><dd>Microsoft invented it. Map your OWASP agentic threats onto it.</dd><dt>If asked</dt><dd class="ask">"For an agent, Elevation of privilege via prompt injection is the top risk."</dd></dl></article>
-            <article class="term" data-cat="sec"><h4>Prompt injection</h4><p class="plain">Hidden instructions in data (an issue, README, web page) that hijack an AI agent.</p><dl class="facets"><dt>Your angle</dt><dd>Central to your agent threat-modeling work.</dd><dt>If asked</dt><dd class="ask">"Treat every repo file as untrusted input; the agent's permissions, not its prompt, are the real guardrail."</dd></dl></article>
+            <article class="term" data-cat="sec"><h4>Prompt injection</h4><p class="plain">Hidden instructions in data (an issue, README, web page) that hijack an AI agent.</p><dl class="facets"><dt>Your angle</dt><dd>Central to your agent threat-modeling work, and you measured it: Agent-Poison ran 648 indirect-injection runs on 3 open-weight models. Only dual-prompt sanitizing reached 0% attack success, on 2 of 3 models, at about 2x cost per call.</dd><dt>If asked</dt><dd class="ask">"Treat every repo file as untrusted input; the agent's permissions, not its prompt, are the real guardrail."</dd></dl></article>
             <article class="term" data-cat="sec"><h4>Least privilege</h4><p class="plain">Give each identity only the access it needs, nothing more.</p><dl class="facets"><dt>Your angle</dt><dd>Okta assignment testing at CloudEagle was about correct access.</dd><dt>If asked</dt><dd class="ask">"The bot can open PRs on one repo; it can't merge, and its token expires after the job."</dd></dl></article>
             <article class="term" data-cat="sec"><h4>Isolation <span class="aka">sandboxing</span></h4><p class="plain">Running untrusted work where it can't reach anything else.</p><dl class="facets"><dt>Your angle</dt><dd>Thin in your profile; prepare a crisp answer.</dd><dt>If asked</dt><dd class="ask">"Each agent run gets a fresh container, no secrets, and network access only to the package registry."</dd></dl></article>
             <article class="term" data-cat="sec"><h4>Integrity checking</h4><p class="plain">Verifying that code or packages haven't been changed by someone they shouldn't have.</p><dl class="facets"><dt>Your angle</dt><dd>Thin in your profile; tie to lockfile hashes and signed commits.</dd><dt>If asked</dt><dd class="ask">"Hashes in the lockfile, signed commits from the bot, and build provenance."</dd></dl></article>
@@ -872,6 +872,16 @@
             </div>
             <p class="note">Link: <a href="https://clarkngo.github.io/remediation-agent-demo/" target="_blank" rel="noopener">clarkngo.github.io/remediation-agent-demo</a></p>
           </article>
+          <article class="plain-card" id="s-poison">
+            <div class="pc-head"><span class="step">J</span><h3>Agent-Poison: measuring prompt-injection defenses</h3></div>
+            <div class="recipe">
+              <div>Situation</div><p>Prompt injection is the top risk for an agent that reads untrusted text, but defenses are usually picked without data.</p>
+              <div>Action</div><p>Directed a benchmark: 3 open-weight models (Qwen2.5 7B, Llama 3.1 8B, Mistral 7B via Ollama), 3 attack styles, 4 defenses, 648 logged runs with matched clean-task controls. Claude built the harness and ran it; you set the questions, approved the method, and verified the results.</p>
+              <div>Result</div><p>Defenses were model-specific. Only dual-prompt sanitizing took 2 of 3 models to 0% attack success, at about double the cost per call. Single runs were misleading until each was repeated 8 times at nonzero temperature.</p>
+              <div>Use it for</div><p>"How do you evaluate an agent?" "Prompt injection." "A time data changed your mind." Say "Directed," and explain your role before you're asked.</p>
+            </div>
+            <p class="note">Link: <a href="https://clarkngo.github.io/agent-poison/" target="_blank" rel="noopener">clarkngo.github.io/agent-poison</a></p>
+          </article>
         </div>
         <div class="tbl">
           <table>
@@ -885,7 +895,8 @@
               <tr><td>Code reuse / design</td><td>B · shared libraries</td><td>Worldwide American, −80% response time</td></tr>
               <tr><td>Data analysis to prioritize</td><td>C · metric inaccuracies</td><td>Thomson Reuters database validation</td></tr>
               <tr><td>Dependencies / CI guardrails</td><td>H · upgrades and deploy checks</td><td>I · remediation demo</td></tr>
-              <tr><td>Agent evals / remediation design</td><td>I · remediation demo</td><td>E · ADK framework</td></tr>
+              <tr><td>Agent evals / remediation design</td><td>I · remediation demo</td><td>J · Agent-Poison</td></tr>
+              <tr><td>Prompt injection / agent security testing</td><td>J · Agent-Poison</td><td>D · CISSE threat model</td></tr>
             </tbody>
           </table>
         </div>
@@ -921,12 +932,12 @@
           <details><summary><span>How would you use an AI agent for fixes a version bump can't handle, and how would you know it works?</span><span class="lvl">agents + evaluation</span></summary>
             <div class="ans">
               <p>Agent proposes a code change (e.g., adapting to a major-version API change); deterministic checks gate it: build, tests, re-scan. Offline, evaluate on past vulnerabilities with known fixes (fix rate, false-fix rate). Online, track merge rate, human edits before merge, and reverts.</p>
-              <p>Be honest: no production agent evals. Then show your <a href="https://clarkngo.github.io/remediation-agent-demo/" target="_blank" rel="noopener">remediation demo</a>: rules vs. four local models on 14 cases, with gates that rejected every bad fix.</p>
+              <p>Be honest: no production agent evals. Then show your <a href="https://clarkngo.github.io/remediation-agent-demo/" target="_blank" rel="noopener">remediation demo</a>: rules vs. four local models on 14 cases, with pytest behavior tests as a gate that rejected every bad fix. Add <a href="https://clarkngo.github.io/agent-poison/" target="_blank" rel="noopener">Agent-Poison</a> for rigor: single runs misled until each was repeated 8 times.</p>
               <p>Say: "I'd never let the model's confidence be the gate. Tests and a re-scan are the gate; the model just has to get past them."</p>
             </div></details>
           <details><summary><span>Threat-model an agent with write access to source repositories.</span><span class="lvl">security depth</span></summary>
             <div class="ans">
-              <p>Draw the trust boundaries (repo content → agent → tools → GitHub/ADO API), then STRIDE. Top risk: prompt injection through repo content leading to elevation of privilege. Mitigations: least-privilege, short-lived tokens; no merge rights; sandboxed runs with no secrets; audit logs; signed bot commits; rate limits.</p>
+              <p>Draw the trust boundaries (repo content → agent → tools → GitHub/ADO API), then STRIDE. Top risk: prompt injection through repo content leading to elevation of privilege (your Agent-Poison data: defenses are model-specific, so test each model). Mitigations: least-privilege, short-lived tokens; no merge rights; sandboxed runs with no secrets; audit logs; signed bot commits; rate limits.</p>
               <p>Say: "I treat every file in the repo as untrusted input. The agent's permissions are the guardrail, not its instructions." Then connect to your CISSE talk.</p>
             </div></details>
           <details><summary><span>Have you used Dependabot?</span><span class="lvl">gap</span></summary>
@@ -1283,7 +1294,7 @@
       { q: "What should gate an agent's PR before a human sees it?", o: ["The model's confidence", "Build, tests and a re-scan showing the finding is gone", "PR length", "Time of day"], a: 1, w: "Deterministic checks, not vibes." },
       { q: "A good offline eval set for a remediation agent is…", o: ["Random GitHub repos", "Past vulnerabilities with known good fixes", "Chat transcripts", "Your resume"], a: 1, w: "An answer key you can compare against." },
       { q: "Which online metric best shows that teams trust the agent?", o: ["Tokens used", "Merge rate (and low reverts)", "Number of agents", "Lines changed"], a: 1, w: "Trust shows up as merges that stick." },
-      { q: "Honest description of your eval experience?", o: ["Extensive agent evals", "A demo eval (14 cases, four local models) plus MLflow tracking; no production agent evals", "None with any tool", "Built Microsoft's eval system"], a: 1, w: "Demo-level, and say so. Then explain how you'd scale it." }
+      { q: "Honest description of your eval experience?", o: ["Extensive agent evals", "Two personal evals (remediation demo, Agent-Poison) plus MLflow tracking; no production agent evals", "None with any tool", "Built Microsoft's eval system"], a: 1, w: "Demo-level, and say so. Then explain how you'd scale it." }
     ],
     dri: [
       { q: "As DRI, what comes first?", o: ["Root cause", "Mitigate and restore service", "Write the postmortem", "Assign blame"], a: 1, w: "Stop the bleeding first." },
@@ -1306,6 +1317,9 @@
     stories: [
       { q: "Best story for 'Tell me about a time you influenced other teams'?", o: ["A · Control Center change guidelines", "G · apprenticeship", "F · Okta", "B · shared libraries"], a: 0, w: "Data-backed influence across teams." },
       { q: "Okta testing at CloudEagle covered…", o: ["5 apps, 50 users", "15 apps, 500 users, 98%+ accuracy", "500 apps", "1 app"], a: 1, w: "Know it cold." },
+      { q: "In Agent-Poison, which defense reached 0% attack success on 2 of 3 models?", o: ["Dual-prompt sanitizing", "XML delimiters", "System-message reinforcement", "No defense"], a: 0, w: "At about double the cost per call." },
+      { q: "Why did you repeat each Agent-Poison run 8 times?", o: ["Single runs at nonzero temperature were misleading", "To use up compute", "The models crashed", "A reviewer required it"], a: 0, w: "The same attack can succeed once and fail the next time." },
+      { q: "What was your role in Agent-Poison?", o: ["Directed it: set the questions, approved the method, verified results", "Wrote every line alone", "Only read the report", "Peer reviewer"], a: 0, w: "Claude built and ran the harness. Say so first." },
       { q: "About how many people used Control Center?", o: ["About 30, across 4 ads-adjacent teams", "About 300", "Only your own team", "All of eBay"], a: 0, w: "Say \"about\": it's an estimate." },
       { q: "How did you move index data between Elasticsearch clusters?", o: ["POST _reindex on the destination with source.remote pointing at the source", "Copied files by hand", "Snapshots only", "Logstash"], a: 0, w: "And the source host must be allowlisted on the destination." },
       { q: "Where did you set up SSL?", o: ["Worldwide American: Let's Encrypt with Nginx on AWS EC2", "eBay Altus", "CloudEagle Okta", "CityU MLflow"], a: 0, w: "Your best concrete certificates story." },

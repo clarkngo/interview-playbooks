@@ -950,10 +950,11 @@
               <p>The job lists Java and Python as accepted. Your depth is in Java/Spring services, which maps closely to C#/.NET. Don't claim C#.</p>
               <p>Say: "My production work is Java and Spring, which is close to C#. I've moved between stacks before (Java at eBay, Python and TypeScript for AI work), and I'd expect to be productive in C# quickly."</p>
             </div></details>
-          <details><summary><span>Your current title is Student Worker. Is that really engineering experience?</span><span class="lvl">framing</span></summary>
+          <details><summary><span>Your resume says Software Engineer at CityU. Is that your official title?</span><span class="lvl">framing</span></summary>
             <div class="ans">
-              <p>Yes, and own the title. It's "Student Worker" because you're enrolled; the work is engineering: shipped agents, RAG systems, CI/CD to EC2. Your production industry experience is eBay and the earlier SWE roles.</p>
-              <p>Say: "The title reflects that I'm a student there. The work is what's on the resume: I designed and shipped the agent framework and the RAG pipeline. My production, on-call experience is from eBay."</p>
+              <p>No, and say so first. The resume says "Software Engineer"; HR records say "Student Worker (AI Developer / Software Engineer Focus)" because you're enrolled. Employment verification, including Microsoft's background check, will show the official title, so mention it before they find it. The work is engineering: shipped agents, RAG systems, CI/CD to EC2. Your production experience is eBay and the earlier SWE roles.</p>
+              <p>Say: "My official title is Student Worker, because I'm enrolled there. The work is software engineering: I designed and shipped the agent framework and the RAG pipeline. My production, on-call experience is from eBay."</p>
+              <p>On the application form itself, if it asks for each job title, enter the official title there so the form matches what verification will show.</p>
             </div></details>
           <details><summary><span>Why did you leave eBay, and what have you done since 2023?</span><span class="lvl">career gap</span></summary>
             <div class="ans">
@@ -1008,7 +1009,7 @@
           <p>Small wording slips invite hard follow-ups, or fail a background check. These are the ones to watch.</p>
         </div>
         <div class="pairs">
-          <div class="pair"><div class="no">"I'm an AI Engineer at City University."</div><div class="yes">"I'm a student worker at City University, focused on AI development and software engineering."</div></div>
+          <div class="pair"><div class="no">"I'm an AI Engineer at City University."</div><div class="yes">"I'm a software engineer at City University; officially a student worker, because I'm enrolled there."</div></div>
           <div class="pair"><div class="no">"I've used Dependabot a lot."</div><div class="yes">"I know how Dependabot works; I haven't run it in production."</div></div>
           <div class="pair"><div class="no">"I evaluate my agents rigorously."</div><div class="yes">"I tracked experiments in MLflow. For agents, here's the eval I'd build."</div></div>
           <div class="pair"><div class="no">"I'm a security expert."</div><div class="yes">"I've done threat-modeling research on agents and access-control testing in production."</div></div>
@@ -1332,11 +1333,11 @@
       { q: "'Have you used Dependabot?' Best answer?", o: ["Yes, extensively", "Not in production; here's how it works and what's hard at scale", "No", "Change the subject"], a: 1, w: "Honest, then show understanding." },
       { q: "In the design question, what should you optimize for?", o: ["PRs opened", "Merged fixes (merge rate)", "Lines of code", "Number of agents"], a: 1, w: "The real product is merged fixes." },
       { q: "10,000 findings: what key insight do you say first?", o: ["Hire more people", "Many findings share one package fix; find those first", "Sort by date", "Fix lowest severity first"], a: 1, w: "Turns 10,000 findings into a few hundred fixes." },
-      { q: "'Student Worker' title: best framing?", o: ["Call yourself AI Engineer", "Own the title; describe the engineering work and point to eBay for production", "Hide the role", "Say it's a volunteer role"], a: 1, w: "It must match the background check." },
+      { q: "CityU title: best framing?", o: ["Call yourself AI Engineer", "Say Software Engineer, and mention the official Student Worker title yourself", "Hide the role", "Say it's a volunteer role"], a: 1, w: "Verification will show Student Worker, so say it before they find it." },
       { q: "No C#: what do you say?", o: ["\"I know C#\"", "\"My production work is Java/Spring, which maps closely to C#\"", "\"C# is outdated\"", "Nothing"], a: 1, w: "Java is listed as accepted anyway." }
     ],
     words: [
-      { q: "Which phrasing is correct?", o: ["\"I'm an AI Engineer at CityU\"", "\"I'm a student worker at CityU, focused on AI development\"", "\"I'm CityU's head of AI\"", "\"I'm faculty\""], a: 1, w: "Confirmed title." },
+      { q: "Which phrasing is correct?", o: ["\"I'm an AI Engineer at CityU\"", "\"I'm a software engineer at CityU; officially a student worker\"", "\"I'm CityU's head of AI\"", "\"I'm faculty\""], a: 1, w: "Matches the resume and the records." },
       { q: "Which phrasing is correct about the eBay metric?", o: ["\"1 minute to 10 seconds\"", "\"Hours in some cases to under 10 minutes\"", "\"Instant\"", "\"10x faster\""], a: 1, w: "The confirmed number." },
       { q: "Which phrasing is correct about your security background?", o: ["\"Security expert\"", "\"Threat-modeling research on agents and access-control testing in production\"", "\"No security background\"", "\"Pen tester\""], a: 1, w: "Specific beats inflated." },
       { q: "The job post says 'Secure Foundation Initiative.' You should…", o: ["Correct them", "Ask how the team's work shows up in the initiative's KPIs", "Ignore security", "Say SFI is wrong"], a: 1, w: "Ask, don't correct." }
